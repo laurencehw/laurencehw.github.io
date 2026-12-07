@@ -62,19 +62,25 @@
   ]
  },
  "fiscal": {
-  "source": "fiscal-policy-calculator site_data/presets/<id>.json and validation/scorecard.json",
-  "as_of": "2026-11-06",
+  "source": "fiscal-policy-calculator site_data/presets/<id>.json, manifest.json and validation/{scorecard,evidence,sealed}.json",
+  "as_of": "2026-12-07",
+  "counts": {
+   "proposals": 53,
+   "pre_registered": 44,
+   "sealed": 3,
+   "published_scores": 99
+  },
   "cases": [
    {
     "id": "aca-ptc-extend-enhanced",
     "label": "Enhanced ACA premium credits, extended",
-    "model": 366.18626725023734,
+    "model": 365.7415788978747,
     "model_window": "FY2026-2035",
-    "published": 335.0,
-    "published_source": "CBO/JCT, publication 60437",
-    "published_window": "FY2025-2034",
+    "published": 350.0,
+    "published_source": "CBO/JCT, publication 61734",
+    "published_window": "FY2026-2035",
     "tier": "Unfitted reconstruction",
-    "pct_from_published": 9.309333507533534
+    "pct_from_published": 4.497593970821348
    },
    {
     "id": "tariff-universal-10pct",
@@ -90,13 +96,13 @@
   ],
   "scorecard": {
    "fitted": {
-    "n": 59,
-    "median_gap_pct": 8.053672259833517,
-    "within_10pct": 33
+    "n": 58,
+    "median_gap_pct": 6.906299110768572,
+    "within_10pct": 38
    },
    "unfitted": {
-    "n": 40,
-    "median_gap_pct": 33.3090630159769,
+    "n": 41,
+    "median_gap_pct": 29.08017934245497,
     "within_10pct": 7
    }
   }

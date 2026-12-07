@@ -25,7 +25,7 @@ DATA = HERE / "data.json"
 # The two proposals on the Tools page: one close to its published score, and one
 # that shows the model's limits. A deficit increase is a cost; a cut is revenue.
 FISCAL_CASES = [
-    ("aca-ptc-extend-enhanced", "Enhanced ACA premium credits, extended", "CBO/JCT, publication 60437"),
+    ("aca-ptc-extend-enhanced", "Enhanced ACA premium credits, extended", "CBO/JCT, publication 61734"),
     ("tariff-universal-10pct", "Universal 10% tariff", "Tax Foundation, Fiscal Fact 861"),
 ]
 
@@ -59,9 +59,19 @@ def fiscal(repo):
             "tier": cred["own_row_tier_label"],
             "pct_from_published": cred["own_row_abs_pct_error"],
         })
+    evidence = json.loads((site / "validation" / "evidence.json").read_text())
+    sealed_file = site / "validation" / "sealed.json"
+    sealed = len(json.loads(sealed_file.read_text())["rows"]) if sealed_file.exists() else 0
     return {
-        "source": "fiscal-policy-calculator site_data/presets/<id>.json and validation/scorecard.json",
+        "source": "fiscal-policy-calculator site_data/presets/<id>.json, manifest.json and validation/{scorecard,evidence,sealed}.json",
         "as_of": manifest["scores_date"],
+        # The same counts the calculator's own home page prints, so the two sites agree.
+        "counts": {
+            "proposals": manifest["presets"],
+            "pre_registered": evidence["out_of_sample"]["n"],
+            "sealed": sealed,
+            "published_scores": manifest["scorecard_entries"],
+        },
         "cases": cases,
         # Where these sit among all published comparisons on the methods page.
         "scorecard": {
