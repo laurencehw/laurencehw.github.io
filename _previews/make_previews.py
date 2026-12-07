@@ -32,6 +32,15 @@ def day(iso):
     return f"{d.day} {d:%B %Y}"
 
 
+def words(k):
+    """A count from 1 to 99 in words, for the start of a sentence."""
+    ones = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+    tens = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
+    if k < 20:
+        return ones[k]
+    return tens[k // 10] + ("" if k % 10 == 0 else "-" + ones[k % 10])
+
+
 NUM = {3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine"}
 
 
@@ -231,13 +240,23 @@ def page_text():
               f"{money(aca['model'])} cost against {money(aca['published'])} from {aca['published_source']}, "
               f"{aca['model'] / aca['published'] * 100:.0f}%. Universal 10% tariff: {money(tar['model'])} raised against "
               f"{money(tar['published'])} from the {tar['published_source']}, {tar['model'] / tar['published'] * 100:.0f}%.")
-    fi_cap = (f"As of {day(fi['as_of'])}: ten-year scores as a share of the published estimate (dashed line), whose "
-              f"window starts a year earlier. The credits land {round(aca['pct_from_published'])}% high; the module was "
-              f"fitted to an earlier $350bn estimate, so this is close to home ground. The tariff lands "
-              f"{round(tar['pct_from_published'])}% low with nothing fitted, which is typical where the model is not tuned: "
-              f"across the {sc['unfitted']['n']} published estimates it was not fitted to, the median gap is "
-              f"{round(sc['unfitted']['median_gap_pct'])}%, against {round(sc['fitted']['median_gap_pct'])}% for the "
-              f"{sc['fitted']['n']} it was.")
+    n = fi["counts"]
+    def where(c):
+        same = c["model_window"] == c["published_window"]
+        return "on the same ten years" if same else "whose window starts a year earlier"
+    def lands(c):
+        pct = c["model"] / c["published"] * 100
+        return f"{abs(round(pct - 100))}% {'high' if pct >= 100 else 'low'}"
+    fi_cap = (f"As of {day(fi['as_of'])}: ten-year scores as a share of the published estimate (dashed line). "
+              f"The credits land {lands(aca)} against {aca['published_source']}, {where(aca)}; the tariff lands "
+              f"{lands(tar)} against the {tar['published_source']}, {where(tar)}. No constant is fitted to either "
+              f"published figure. The calculator is checked against {n['pre_registered']} pre-registered benchmark "
+              f"cases and {n['sealed']} sealed checks, and accuracy varies by policy type.")
+    fi_sum = (f"{words(n['proposals']).capitalize()} proposals scored from IRS and FRED data, static, behavioral and "
+              f"dynamic, with who pays. Every score says whether it was fitted to a published estimate or compared with "
+              f"one it never saw; the <a href=\"https://fiscal.lwilsesamson.com/audit\">audit page</a> sets "
+              f"{n['published_scores']} published scores against the model's. With a Social Security reform menu and "
+              f"problem sets for class.")
 
     pts = bp["monthly_max_swaps_bn"]
     months = "January February March April May June July August September October November December".split()
@@ -247,7 +266,7 @@ def page_text():
               f"of ${pk[0][1]:.0f} billion in {m(pk[0][0])} and ${pk[1][1]:.0f} billion in {m(pk[1][0])}, near zero otherwise.")
     bp_cap = (f"As of {day(bp['as_of'])}: Fed central bank liquidity swaps, highest weekly level each month since "
               f"{m(pts[0][0])}. $ billion. Federal Reserve H.4.1 via FRED.")
-    return {"sa-policy-space": (sa_alt, sa_cap), "fiscal-scores": (fi_alt, fi_cap), "fed-swap-lines": (bp_alt, bp_cap)}
+    return {"sa-policy-space": (sa_alt, sa_cap), "fiscal-scores": (fi_alt, fi_cap), "fed-swap-lines": (bp_alt, bp_cap)}, {"fiscal": fi_sum}
 
 
 # Full-column version, and a narrow one that phones load through <picture>, so the
@@ -263,7 +282,8 @@ for W, suffix in [(640, ""), (360, "-narrow")]:
 # The figure blocks on the Tools page. The chart links to the same page as the
 # question above it; it stays in the tab order so its alt text is announced.
 page = PAGE.read_text()
-for name, (alt, cap) in page_text().items():
+figures, summaries = page_text()
+for name, (alt, cap) in figures.items():
     pattern = re.compile(rf'(<!-- preview:{name} -->\s*<figure class="preview">\s*<a href="([^"]+)">).*?(</figure>)', re.S)
     found = pattern.search(page)
     if not found:
@@ -274,5 +294,13 @@ for name, (alt, cap) in page_text().items():
         f'height="{heights[name]}" alt="{esc(alt)}"></picture></a>\n    <figcaption>{esc(cap)}</figcaption>\n  </figure>'
     )
     page = page[: found.start()] + block + page[found.end():]
+# The one-paragraph summary under a tool's figure, between <!-- summary:NAME --> and
+# the next </div>, so the proposal count and published-score count follow the snapshot.
+for name, text in summaries.items():
+    pattern = re.compile(rf'(<!-- summary:{name} -->\s*<div class="a">).*?(</div>)', re.S)
+    found = pattern.search(page)
+    if not found:
+        raise SystemExit(f"no <!-- summary:{name} --> block in {PAGE.relative_to(ROOT)}")
+    page = page[: found.start()] + found.group(1) + text + found.group(2) + page[found.end():]
 PAGE.write_text(page)
 print("updated", PAGE.relative_to(ROOT))
