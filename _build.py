@@ -12,8 +12,8 @@ FOOT = (ROOT / "_foot.tmpl").read_text()
 
 PAGES = {
     # slug: (title, description, nav key)
-    "": ("Laurence Wilse-Samson", "Economist. Associate Director at Oxford Economics; adjunct at NYU Wagner and Columbia SIPA. Research on labor markets and technological change, industrial policy, and economic history.", None),
-    "research": ("Research — Laurence Wilse-Samson", "Published papers, papers under review, and work in progress.", "R"),
+    "": ("Laurence Wilse-Samson", "Economist. Associate Director at Oxford Economics; teaches at NYU Wagner and Columbia SIPA. Research on labor markets and technological change, industrial policy, and economic history.", None),
+    "research": ("Research — Laurence Wilse-Samson", "Published papers, papers under review, work in progress, and applied and policy work.", "R"),
     "teaching": ("Teaching — Laurence Wilse-Samson", "Courses at NYU Wagner, Columbia SIPA, and the University of Johannesburg.", "T"),
     "textbooks": ("Textbook experiments — Laurence Wilse-Samson", "Twenty-two open economics textbooks written with AI, free and experimental. Find a book by question, start with the five best equipped for teaching, or browse all twenty-two by field.", "B"),
     "textbooks/paths": ("Reading paths — Laurence Wilse-Samson", "Eight paths through the twenty-two textbooks for courses and readers, and the five threads that connect the collection: measurement, balance sheets, rules, power and distribution, place and history.", "B"),
