@@ -1,0 +1,91 @@
+<style>
+.ix { font-variant-numeric: tabular-nums; --a: var(--link); --b: #a34525; }
+@media (prefers-color-scheme: dark) { .ix { --b: #f4a67e; } }
+.ix .call { border-left: 3px solid var(--link); margin: 0.9rem 0 1.1rem; padding-left: 0.85rem; }
+.ix .ctl { display: grid; grid-template-columns: 1fr auto auto; gap: 0.3rem 1rem; align-items: center; font-family: var(--sans); font-size: 0.85rem; margin: 0 0 0.6rem; }
+.ix .ctl label { grid-column: 1; }
+.ix .ctl output { grid-column: 2; font-weight: 600; color: var(--link); text-align: right; min-width: 5rem; }
+.ix .ctl input { grid-column: 1 / 3; grid-row: 2; width: 100%; accent-color: var(--link); margin: 0; }
+.ix .ctl button { grid-column: 3; grid-row: 1 / 3; font-family: var(--sans); font-size: 0.8rem; color: var(--link); background: transparent; border: 1px solid var(--rule); border-radius: 3px; padding: 0.25rem 0.7rem; cursor: pointer; }
+.ix input:focus-visible, .ix button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.ix figure { margin: 1rem 0 0.4rem; }
+.ix svg { display: block; width: 100%; overflow: visible; font-family: var(--sans); }
+.ix svg text { paint-order: stroke; stroke: var(--paper); stroke-width: 3px; stroke-linejoin: round; }
+.ix figcaption, .ix .cap { font-family: var(--sans); font-size: 0.78rem; color: var(--muted); }
+.ix table { width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: 0.82rem; margin: 0.4rem 0 0.6rem; }
+.ix th { text-align: right; font-weight: 500; color: var(--muted); font-size: 0.74rem; padding: 0 0 0.35rem 0.4rem; border-bottom: 1px solid var(--rule); vertical-align: bottom; }
+.ix td { text-align: right; padding: 0.35rem 0 0.35rem 0.4rem; border-bottom: 1px solid var(--rule); }
+.ix th:first-child, .ix td:first-child { text-align: left; padding-left: 0; }
+.ix tbody tr:first-child td { color: var(--a); }
+.ix tbody tr:last-child td { color: var(--b); }
+.ix .eq { color: var(--link); }
+</style>
+<div class="ix">
+<h1>Who sells to the index fund?</h1>
+<p class="lede">A ten-minute class exercise on why index buying moves prices, from Chapter 20 of <a href="https://laurence-wilse-samson.gitbook.io/textbooks/financial-economics-claims-prices-holders">Financial Economics</a>.</p>
+<p>A company has 200 shares outstanding at $1 each. Funds that track an index hold 120 of them, whatever the price. Active investors hold the other 80. The index changes its weights and the funds must buy six more shares. The company issues no shares, and its expected profits do not change.</p>
+<p class="call"><em>Make a prediction.</em> Who has to sell those six shares? How far does the price have to rise to persuade them?</p>
+
+<h2>The same purchase in two markets</h2>
+<p>In the first market the active investors are reluctant sellers: their demand elasticity is 0.5. In the second it is 5, ten times as responsive. Move the slider to change the size of the order in both markets.</p>
+<div class="ctl"><label for="ix-n">Extra shares the index funds buy</label><output for="ix-n" id="ix-q">6 shares</output><input type="range" min="0" max="12" step="1" value="6" id="ix-n"><button type="button" id="ix-reset">Reset</button></div>
+<noscript><p class="small">The table shows the six-share purchase. The slider needs JavaScript.</p></noscript>
+<figure>
+<svg id="ix-plot" role="img" aria-label="Price changes for purchases from zero to twelve shares" height="205"></svg>
+<figcaption>Each curve is the price change that clears the market. The vertical line marks the selected order.</figcaption>
+</figure>
+<table aria-label="Results for the selected order"><thead><tr><th>Active investors' elasticity</th><th>New price</th><th>Price change</th><th>Change in market value</th></tr></thead>
+<tbody aria-live="polite"><tr><td>0.5, less elastic</td><td id="ix-pa">$1.1687</td><td id="ix-ra">+16.9%</td><td id="ix-va">+$33.75</td></tr><tr><td>5, more elastic</td><td id="ix-pb">$1.0157</td><td id="ix-rb">+1.6%</td><td id="ix-vb">+$3.14</td></tr></tbody></table>
+<p class="cap" id="ix-hold">After the trade the index funds own 126 shares and active investors own 74.</p>
+
+<h2>Discuss</h2>
+<p>Set the order to three shares, then double it. Does the price change double? Why can the change in the value of all 200 shares exceed what the funds spent on the few they bought?</p>
+<details class="note"><summary>Show the calculation</summary>
+<p>Let <i>n</i> be the number of shares the funds buy. Active investors must end up holding 80 − <i>n</i>. Their demand at price <i>p</i> is 80<i>p</i><sup>−ζ</sup> shares, where ζ is their demand elasticity, as in the chapter.</p>
+<p class="eq"><i>p</i> = [80 / (80 − <i>n</i>)]<sup>1/ζ</sup></p>
+<p id="ix-math"></p>
+<p>Multiply the price change by 200 for the change in the company's market value. Only the shares in the order change hands.</p>
+</details>
+<details class="note"><summary>Teaching note and extension</summary>
+<p>With a six-share order, both markets end with the same ownership. The difference is how readily the other investors sell. Doubling the order more than doubles the price rise, because each extra share comes out of a shrinking pool of active holdings.</p>
+<p>Then ask what would happen if active investors became more willing to trade as index funds grew. Problem 2 in the chapter shows how their response can offset the change in ownership.</p>
+<p>The model is stylized, with a fixed supply of shares. A real index announcement may carry information, or be anticipated. What evidence would separate those explanations from buying pressure? The chapter's opening episode, on S&amp;P 500 additions, is a place to start.</p>
+</details>
+<p class="small">Adapted from Problem 1 of <a href="https://laurence-wilse-samson.gitbook.io/textbooks/financial-economics-claims-prices-holders/part-iv-the-investor-ecology/chapter_20_demand_for_assets#problems">Chapter 20, The Demand for Assets</a>, in Financial Economics: Claims, Prices, Holders. At six shares the numbers are the book's; the curves extend the example to other orders. The other tools are on the <a href="/tools/">Tools page</a>.</p>
+</div>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); }, inp = $("ix-n"), plot = $("ix-plot");
+  var price = function (n, z) { return Math.pow(80 / (80 - n), 1 / z); }, change = function (n, z) { return 100 * (price(n, z) - 1); };
+  var set = function (id, s) { $(id).textContent = s; };
+  function render() {
+    var n = +inp.value, plus = n ? "+" : "";
+    set("ix-q", n + (n === 1 ? " share" : " shares")); inp.setAttribute("aria-valuetext", $("ix-q").textContent);
+    set("ix-hold", "After the trade the index funds own " + (120 + n) + " shares and active investors own " + (80 - n) + ".");
+    set("ix-math", "At the selected order, active investors hold " + (80 - n) + " shares. With ζ = 0.5, the new price is (80 / " + (80 - n) + ")² = $" + price(n, 0.5).toFixed(4) + ". With ζ = 5, it is (80 / " + (80 - n) + ")^0.2 = $" + price(n, 5).toFixed(4) + ".");
+    var w = Math.max(252, Math.round(plot.getBoundingClientRect().width)), h = 205;
+    var x = function (i) { return 36 + (w - 49) * i / 12; }, y = function (v) { return 161 - 3.55 * v; };
+    plot.setAttribute("viewBox", "0 0 " + w + " " + h);
+    var line = function (a, b, c, d, col) { return '<line x1="' + a + '" y1="' + b + '" x2="' + c + '" y2="' + d + '" stroke="var(' + col + ')"/>'; };
+    var txt = function (tx, ty, s, anchor, col) { return '<text x="' + tx + '" y="' + ty + '" font-size="11" fill="var(' + (col || "--muted") + ')" text-anchor="' + (anchor || "middle") + '">' + s + "</text>"; };
+    var out = "", i;
+    for (i = 0; i <= 40; i += 10) out += line(x(0), y(i), x(12), y(i), "--rule") + txt(29, y(i) + 4, i + "%", "end");
+    for (i = 0; i <= 12; i += 3) out += txt(x(i), 179, i);
+    out += txt((x(0) + x(12)) / 2, 201, "Extra shares bought by index funds") + line(x(n), y(40), x(n), y(0), "--muted");
+    [[0.5, "a"], [5, "b"]].forEach(function (c) {
+      var z = c[0], id = c[1], v = price(n, z), d = "";
+      set("ix-p" + id, "$" + v.toFixed(4)); set("ix-r" + id, plus + change(n, z).toFixed(1) + "%"); set("ix-v" + id, plus + "$" + (200 * (v - 1)).toFixed(2));
+      for (var k = 0; k <= 120; k++) d += (k ? " L" : "M") + x(k / 10).toFixed(1) + " " + y(change(k / 10, z)).toFixed(1);
+      out += '<path d="' + d + '" fill="none" stroke="var(--' + id + ')" stroke-width="2.2"/><circle cx="' + x(n) + '" cy="' + y(change(n, z)) + '" r="4" fill="var(--' + id + ')" stroke="var(--paper)"/>';
+    });
+    out += txt(x(11.05), y(35.8), "Less elastic", "end", "--a") + txt(x(11.9), y(6.2), "More elastic", "end", "--b");
+    plot.innerHTML = out;
+    plot.setAttribute("aria-label", "At " + n + " extra shares, the price rises " + change(n, 0.5).toFixed(1) + "% in the less elastic market and " + change(n, 5).toFixed(1) + "% in the more elastic market.");
+  }
+  inp.addEventListener("input", render);
+  $("ix-reset").addEventListener("click", function () { inp.value = 6; render(); });
+  window.addEventListener("resize", render);
+  render();
+})();
+</script>

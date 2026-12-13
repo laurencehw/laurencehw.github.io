@@ -31,18 +31,23 @@ body {
 main { max-width: 640px; margin: 0 auto; padding: 2.5rem 1rem 3rem; }
 header.site {
   max-width: 640px; margin: 0 auto; padding: 1.5rem 1rem 0;
-  font-family: var(--sans); font-size: 0.9rem;
-  display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; align-items: baseline;
+  font-family: var(--sans); font-size: 0.85rem;
+  display: flex; flex-wrap: wrap; gap: 0.25rem 0.85rem; align-items: baseline;
 }
 header.site .name { font-weight: 600; margin-right: auto; color: var(--ink); text-decoration: none; }
 header.site a { color: var(--muted); text-decoration: none; }
 header.site a:hover, header.site a[aria-current] { color: var(--ink); }
 header.site a[aria-current] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.35em; text-decoration-color: var(--rule); }
+/* Phones: the name takes its own row and CV sits at its right, so the four
+   other links share the second row instead of leaving CV alone on a third. */
 @media (max-width: 520px) {
-  header.site .name { flex-basis: 100%; margin-right: 0; margin-bottom: 0.3rem; }
+  header.site { gap: 0.25rem 0.6rem; font-size: 0.84rem; }
+  header.site .name { order: -2; margin-bottom: 0.3rem; }
+  header.site a[href="/cv/"] { order: -1; }
+  header.site::after { content: ""; order: -1; flex-basis: 100%; height: 0; }
 }
-@media (max-width: 420px) {
-  header.site { gap: 0.25rem 0.9rem; font-size: 0.86rem; }
+@media (max-width: 380px) {
+  header.site { gap: 0.25rem 0.5rem; font-size: 0.78rem; }
 }
 h1 { font-weight: 500; font-size: 1.9rem; letter-spacing: -0.01em; margin: 0 0 0.5rem; text-wrap: balance; }
 h2 { font-family: var(--sans); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 2.4rem 0 0.9rem; border-bottom: 1px solid var(--rule); padding-bottom: 0.4rem; font-weight: 600; }
