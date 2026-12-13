@@ -107,6 +107,10 @@ h2 + p.group { margin-top: 0; }
 ol.path { margin: 0.4rem 0 0; padding-left: 1.3rem; font-size: 0.95rem; }
 ol.path li { margin: 0 0 0.3rem; text-wrap: pretty; }
 ul.books + p.group { margin-top: 1.6rem; }
+/* Collapsible notes, such as how the books are checked. */
+details.note { margin: 0.6rem 0 1.4rem; font-size: 0.95rem; }
+details.note summary { cursor: pointer; font-family: var(--sans); font-size: 0.85rem; color: var(--link); }
+details.note[open] summary { margin-bottom: 0.4rem; }
 /* Tools page: featured tools carry a small chart preview, a question and a deep link. */
 .entry.featured { margin-bottom: 2rem; }
 .entry .q { font-size: 0.95rem; margin: 0.35rem 0 0; }
