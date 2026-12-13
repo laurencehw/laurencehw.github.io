@@ -249,7 +249,11 @@ def page_text():
         return f"{abs(round(pct - 100))}% {'high' if pct >= 100 else 'low'}"
     fi_cap = (f"As of {day(fi['as_of'])}: ten-year scores as a share of the published estimate (dashed line). "
               f"The credits land {lands(aca)} against {aca['published_source']}, {where(aca)}; the tariff lands "
-              f"{lands(tar)} against the {tar['published_source']}, {where(tar)}. No constant is fitted to either "
+              f"{lands(tar)} against the {tar['published_source']}, {where(tar)}"
+              + (" and which also taxes goods from Canada and Mexico that qualify under USMCA. The calculator exempts "
+                 "them; that difference explains about two fifths "
+                 "of the gap" if tar["id"] == "tariff-universal-10pct" else "")
+              + ". No constant is fitted to either "
               f"published figure. The calculator is checked against {n['pre_registered']} pre-registered benchmark "
               f"cases and {n['sealed']} sealed checks, and accuracy varies by policy type.")
     fi_sum = (f"{words(n['proposals']).capitalize()} proposals scored from IRS and FRED data, static, behavioral and "
