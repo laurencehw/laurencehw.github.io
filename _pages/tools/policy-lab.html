@@ -28,6 +28,10 @@
 .pl td:nth-child(2) { font-weight: 700; }
 .pl tr.off td { color: var(--muted); }
 .pl .bar { margin: 12px 0; }
+.pl .opt { font-family: var(--sans); font-size: 0.85rem; margin: 0.7rem 0 0; }
+.pl .opt select { padding: 0.3rem 0.6rem; }
+.pl .opt label { cursor: pointer; }
+.pl [hidden] { display: none !important; }
 .pl .bar button { font-size: 0.75rem; padding: 0.3rem 0.65rem; }
 .pl #note { margin: 0.8rem 0 0.4rem; border-left: 3px solid var(--link); padding: 0.2rem 0 0.2rem 0.85rem; }
 .pl #note p { margin: 0.3rem 0 0; }
@@ -37,22 +41,24 @@
 .pl details p { font-size: 0.95rem; }
 .pl summary { cursor: pointer; font-family: var(--sans); font-weight: 600; }
 .pl #download { font-size: 0.8rem; }
-@media (max-width: 620px) { .pl #tabs { display: grid; grid-template-columns: 1fr 1fr; } .pl th, .pl td { font-size: 0.75rem; padding: 8px 3px; } .pl td svg { width: 18px; } .pl td:first-child { max-width: 118px; } .pl td:not(:first-child), .pl th:not(:first-child) { white-space: nowrap; } .pl th, .pl td { font-size: 0.7rem; padding: 8px 2px; } .pl .bar .small { width: 100%; } }
+@media (max-width: 620px) { .pl #tabs { display: grid; grid-template-columns: 1fr 1fr; } .pl #tabs #both { grid-column: 1 / 3; } .pl th, .pl td { font-size: 0.75rem; padding: 8px 3px; } .pl td svg { width: 18px; } .pl td:first-child { max-width: 118px; } .pl td:not(:first-child), .pl th:not(:first-child) { white-space: nowrap; } .pl th, .pl td { font-size: 0.7rem; padding: 8px 2px; } .pl .bar .small { width: 100%; } }
 @media print { .pl .bar, .pl #tabs button[aria-pressed=false], .pl input, .pl #download { display: none; } .pl article, .pl details { break-inside: avoid; } }
 </style>
 <div class="pl">
 <h1>What does a 100 bp tightening mean?</h1>
 <p class="lede">A ten-minute class exercise from Chapter 16 of <a href="https://laurence-wilse-samson.gitbook.io/textbooks">Institutionalist Macro</a>. What happens to output if the Fed holds its policy rate a percentage point above baseline for two years? In the Fed’s own model the trough comes almost three years later. In the textbook New Keynesian model the worst is over in the first quarter. Averaged over five years, the two losses are nearly the same.</p>
 <noscript><p>Turn on JavaScript to use the charts.</p></noscript>
-<div id="tabs" role="group" aria-label="Policy experiment"><button id="peg" aria-pressed="true">Eight-quarter peg</button><button id="innovation" aria-pressed="false">One-time surprise</button></div>
+<div id="tabs" role="group" aria-label="Policy experiment"><button id="peg" aria-pressed="true">Eight-quarter peg</button><button id="innovation" aria-pressed="false">One-time surprise</button><button id="both" aria-pressed="false">Peg against surprise</button></div>
 <p id="desc"></p>
 <section class="figure">
 <div class="row"><div><h2 id="heading">Output</h2><div id="unit"></div></div>
 <select aria-label="Outcome" id="measure"><option value="output">Output</option><option value="funds_rate">Federal funds rate</option><option value="core_inflation">Inflation</option><option value="unemployment">Unemployment rate</option><option value="ten_year">10-year yield</option></select></div>
+<div class="opt" id="modelrow" hidden><label for="model">Model</label> <select id="model" aria-label="Model"></select></div>
+<div class="opt" id="normrow" hidden><label><input type="checkbox" id="norm"> Rescale the New Keynesian surprise so that its funds rate rises a full 100 bp (a 165 bp disturbance to the rule)</label></div>
 <div id="note" aria-live="polite"></div>
 <svg role="img" id="chart" aria-label="Quarterly responses with numerical values in the table below"></svg>
 <div class="qrow"><label for="q">Quarter &nbsp;<output id="qnum">1</output></label><input min="1" max="20" type="range" id="q" value="1" step="1"><span class="small">20</span></div>
-<table aria-label="Response by model"><thead><tr><th scope="col">Model or expectations</th><th id="now" scope="col">Q1</th><th scope="col">Low · Q</th><th scope="col">High · Q</th><th scope="col">Average</th></tr></thead><tbody id="rows"></tbody></table>
+<table aria-label="Response by model"><thead><tr><th scope="col" id="first">Model or expectations</th><th id="now" scope="col">Q1</th><th scope="col">Low · Q</th><th scope="col">High · Q</th><th scope="col">Average</th></tr></thead><tbody id="rows"></tbody></table>
 <div class="bar"><span class="small" id="sample"></span><div><button id="all">Show all</button> <button id="focus">FRB/US only</button> <button id="reset">Reset</button></div></div>
 </section>
 <article><div class="meta">Ten-minute exercise</div>
@@ -60,12 +66,12 @@
 <ol><li>For the peg, compare the largest output losses in FRB/US under VAR and full model-consistent expectations. Name the quarters. Which assumption changed?</li>
 <li>Keep the peg. Compare the New Keynesian model with FRB/US under full model-consistent expectations in Q1 and Q9. Why does perfect foresight alone fail to explain the difference?</li>
 <li>Switch to the one-time surprise. Read the funds rate in Q1. What would it take to make the New Keynesian rate rise by exactly 100 basis points on impact?</li>
-<li>Hold FRB/US at VAR expectations and compare the two experiments. How much deeper is the output trough under the peg than after the one-time surprise, and how much later? Then compare the Average column for the peg across models. Which ranking of the models changes when you judge by the five-year average instead of the trough?</li></ol>
+<li>Open “Peg against surprise” with FRB/US under VAR expectations. How much deeper is the output trough under the peg than after the one-time surprise, and how much later? Then compare the Average column for the peg across models. Which ranking of the models changes when you judge by the five-year average instead of the trough?</li></ol>
 </article>
 <details id="answers"><summary>Worked answer and marking guide</summary>
 <p><b>1 · Two points.</b> Under VAR expectations the largest loss is 1.18% in Q11. With full model-consistent expectations it is 0.51% in Q10. The change in how agents form expectations also affects the expected path of rates after Q8. Give one point for the pair of troughs and one for the mechanism.</p>
 <p><b>2 · Two points.</b> The New Keynesian gap is −4.78% in Q1 and zero in Q9. Full MCE gives about −0.04% and −0.51%. Both allow agents to look ahead. The small model lacks slow adjustment and inherited states. FRB/US also has a different rate path after Q8. Award credit for the numbers and for naming a difference besides foresight. The comparison cannot isolate a single friction.</p>
-<p><b>3 · Two points.</b> In the small model, a 100 bp rule disturbance moves the rate 60.61 bp as lower output and inflation feed back into policy. With the chapter’s linear calibration, multiply the disturbance by 1.65. A 165 bp disturbance produces a 100 bp rate increase and a −0.25% gap for one quarter. Award one point for the distinction and one for the rescaling.</p>
+<p><b>3 · Two points.</b> In the small model, a 100 bp rule disturbance moves the rate 60.61 bp as lower output and inflation feed back into policy. With the chapter’s linear calibration, multiply the disturbance by 1.65. A 165 bp disturbance produces a 100 bp rate increase and a −0.25% gap for one quarter; the checkbox under “One-time surprise” applies that rescaling. Award one point for the distinction and one for the rescaling.</p>
 <p><b>4 · Two points.</b> Under VAR expectations the one-time surprise gives a trough of 0.49% in Q8, and the peg 1.18% in Q11. Under the peg the five-year average loss is 0.79% in FRB/US with VAR expectations, 0.73% in the recursive VAR, 0.77% in the New Keynesian model, and 0.39% in FRB/US with full model-consistent expectations. By the trough the New Keynesian model is four times as severe as FRB/US with VAR expectations; by the average the two are the same. Give one point for the numbers and one for noting that the models disagree about timing far more than about the cumulative loss, and that the average depends on the five-year horizon chosen.</p>
 <p><b>Extension.</b> In the recursive VAR the price response initially rises. Inspect the inflation series in Q6 and Q15 and identify the assumption you would test before calling the rise causal.</p>
 </details>
@@ -76,7 +82,7 @@
 </details>
 <details><summary>Source, checks and data</summary>
 <p id="source">Source: Laurence Wilse-Samson, <i>Institutionalist Macro: An American Approach</i>, <a href="https://laurence-wilse-samson.gitbook.io/textbooks/part-iv-policy/ch16_largescalemodels">§16.11 and Table 16.3</a>, December 2026. The charts show the 920 saved values behind that table and Figure 16.3; nothing is simulated in the browser. The 320 values for the recursive VAR and the small New Keynesian model can be reproduced from the book’s code and its stored FRED input. The 600 FRB/US values are my stored runs of the Board’s public pyfrbus package (version 1.1.1, LONGBASE of August 2026).</p>
-<p>Use the checkboxes to isolate models. The vertical scale adjusts to the visible lines. Move the quarter slider, use its arrow keys, or tap the plot to read a value. The download includes both experiments at source precision.</p>
+<p>Use the checkboxes to isolate models. The vertical scale adjusts to the visible lines. Move the quarter slider, use its arrow keys, or tap the plot to read a value. “Peg against surprise” puts both experiments for one model on a common scale. The rescaled New Keynesian line is the stored response multiplied by 1.65, which is exact because that model is linear. The download includes both experiments at source precision.</p>
 <button id="download">Download the full response table · CSV</button>
 </details>
 <p class="cap">Read with <a href="https://laurence-wilse-samson.gitbook.io/textbooks/part-iv-policy/ch16_largescalemodels">Chapter 16</a>, §16.11, and <a href="https://laurence-wilse-samson.gitbook.io/textbooks/technical-appendices/appendix_h_newkeynesian">Appendix H</a>.</p>
@@ -1009,46 +1015,72 @@ for(const line of source.trim().split('\n').slice(1)){
  const [e,m,q,v,val]=line.split(',');D[e]??={};D[e][m]??={};D[e][m][v]??=[];D[e][m][v][+q-1]=+val;
 }
 const M={frbus_var:['FRB/US · VAR','var(--m1)',''],frbus_mcap:['FRB/US · MCAP','var(--m2)','8 4'],frbus_mcapwp:['FRB/US · MCAP + WP','var(--m3)','3 3'],frbus_mce:['FRB/US · Full MCE','var(--m4)',''],var:['Recursive VAR','var(--m5)','10 3 2 3'],nk:['New Keynesian','var(--m6)','']};
-let exp='peg',v='output',q=1,sel=new Set(['frbus_var','frbus_mce','var','nk']),bounds={};
-const eligible=()=>Object.keys(M).filter(m=>D[exp][m]?.[v]);
+// mode is 'peg', 'innovation' or 'both' (the two experiments for one model, on one scale)
+let mode='peg',v='output',q=1,sel=new Set(['frbus_var','frbus_mce','var','nk']),one='frbus_var',norm=false,bounds={},S=[];
+// The small model is linear, so a rule disturbance that moves the funds rate a full 100 bp
+// is the stored 100 bp disturbance divided by its own first-quarter rate response (0.606).
+const scale=()=>1/D.innovation.nk.funds_rate[0];
+const get=(e,m)=>{const a=D[e][m]?.[v];return a&&e==='innovation'&&m==='nk'&&norm?a.map(z=>z*scale()):a};
+const inBoth=()=>Object.keys(M).filter(m=>D.peg[m]?.[v]&&D.innovation[m]?.[v]);
+const eligible=()=>Object.keys(M).filter(m=>D[mode][m]?.[v]);
 const fmt=x=>Math.abs(x)<.0005?'0.000':x.toFixed(3).replace('-','−');
 const fmt2=x=>Math.abs(x)<.005?'0.00':x.toFixed(2).replace('-','−');
 const qpoint=(a,f)=>fmt2(f(...a))+' · '+(a.indexOf(f(...a))+1);
-const banner={peg:'The rate stays 100 basis points above baseline in Q1–Q8. The models follow their own rules afterward. Choose a quarter to compare the paths.',innovation:'Each model receives one shock. The recursive VAR targets a 100 bp move on impact. FRB/US and the New Keynesian model receive a 100 bp disturbance to their policy rules. FRB/US was run for this experiment under VAR and MCAP + WP expectations only, so the other FRB/US lines drop out; your other selections carry over.'};
+const banner={peg:'The rate stays 100 basis points above baseline in Q1–Q8. The models follow their own rules afterward. Choose a quarter to compare the paths.',innovation:'Each model receives one shock. The recursive VAR targets a 100 bp move on impact. FRB/US and the New Keynesian model receive a 100 bp disturbance to their policy rules. FRB/US was run for this experiment under VAR and MCAP + WP expectations only, so the other FRB/US lines drop out; your other selections carry over.',both:'One model, both experiments, on one scale: the eight-quarter peg (solid) and the one-time surprise (dashed). Only models run under both experiments are offered.'};
+const swatch=(col,dash)=>'<svg width="25" height="8" aria-hidden="true"><path d="M0,4H25" style="stroke:'+col+'" stroke-width="2.7" stroke-dasharray="'+(dash||'none')+'"/></svg>';
 function render(){
- const can=eligible();if(!can.some(m=>sel.has(m)))sel=new Set(can.filter(m=>m!=='frbus_mcap'));
- $('peg').setAttribute('aria-pressed',exp==='peg');$('innovation').setAttribute('aria-pressed',exp==='innovation');
- $('desc').textContent=banner[exp];$('heading').textContent=$('measure').selectedOptions[0].text;
+ for(const e of ['peg','innovation','both'])$(e).setAttribute('aria-pressed',mode===e);
+ $('desc').textContent=banner[mode];$('heading').textContent=$('measure').selectedOptions[0].text;
  $('unit').textContent=(v==='output'?'Percent':(v==='core_inflation'?'Annualized percentage points':'Percentage points'))+' from baseline';
- $('rows').innerHTML=can.map(m=>{let a=D[exp][m][v],[name,col,dash]=M[m];return '<tr class="'+(sel.has(m)?'':'off')+'"><td><label><input type="checkbox" data-m="'+m+'" '+(sel.has(m)?'checked':'')+'><svg width="25" height="8" aria-hidden="true"><path d="M0,4H25" style="stroke:'+col+'" stroke-width="2.7" stroke-dasharray="'+(dash||'none')+'"/></svg>'+name+'</label></td><td id="val'+m+'"></td><td>'+qpoint(a,Math.min)+'</td><td>'+qpoint(a,Math.max)+'</td><td>'+fmt2(a.reduce((s,z)=>s+z,0)/a.length)+'</td></tr>'}).join('');
- const n=can.filter(m=>sel.has(m)).length;
+ $('first').textContent=mode==='both'?'Experiment':'Model or expectations';
+ $('modelrow').hidden=mode!=='both';$('normrow').hidden=mode==='peg'||(mode==='both'&&one!=='nk');$('norm').checked=norm;
+ $('all').hidden=$('focus').hidden=mode==='both';
+ const stats=a=>'<td>'+qpoint(a,Math.min)+'</td><td>'+qpoint(a,Math.max)+'</td><td>'+fmt2(a.reduce((s,z)=>s+z,0)/a.length)+'</td></tr>';
+ if(mode==='both'){
+  const can=inBoth();if(!can.includes(one))one=can[0];
+  $('model').innerHTML=can.map(m=>'<option value="'+m+'"'+(m===one?' selected':'')+'>'+M[m][0]+'</option>').join('');
+  $('normrow').hidden=one!=='nk';
+  const col=M[one][1];
+  S=[{id:'peg',name:'Eight-quarter peg',col,dash:'',a:get('peg',one)},{id:'innovation',name:'One-time surprise'+(one==='nk'&&norm?', rescaled':''),col,dash:'6 4',a:get('innovation',one)}];
+  $('rows').innerHTML=S.map(s=>'<tr><td><label>'+swatch(s.col,s.dash)+s.name+'</label></td><td id="val'+s.id+'"></td>'+stats(s.a)).join('');
+  $('sample').textContent=M[one][0]+' · both experiments on one scale';
+  $('note').innerHTML='<div class="meta">What to look for</div><p>Compare the two troughs and their dates, then the two averages. How much of the peg’s effect is eight surprises added together, and how much comes from when they arrive?</p>';
+  return draw();
+ }
+ const can=eligible();if(!can.some(m=>sel.has(m)))sel=new Set(can.filter(m=>m!=='frbus_mcap'));
+ S=can.filter(m=>sel.has(m)).map(m=>({id:m,name:M[m][0],col:M[m][1],dash:M[m][2],a:get(mode,m)}));
+ $('rows').innerHTML=can.map(m=>{let a=get(mode,m),[name,col,dash]=M[m];return '<tr class="'+(sel.has(m)?'':'off')+'"><td><label><input type="checkbox" data-m="'+m+'" '+(sel.has(m)?'checked':'')+'>'+swatch(col,dash)+name+(mode==='innovation'&&m==='nk'&&norm?', rescaled':'')+'</label></td><td id="val'+m+'"></td>'+stats(a)}).join('');
+ const n=S.length;
  $('sample').textContent=n+' of '+can.length+' available lines shown · Scale follows selection';
  document.querySelectorAll('input[data-m]').forEach(t=>{if(t.checked&&n===1)t.disabled=true;t.onchange=()=>{let m=t.dataset.m;if(t.checked)sel.add(m);else sel.delete(m);render();document.querySelector('[data-m="'+m+'"]').focus({preventScroll:true})}});
- const tip=exp==='innovation'?'Check the first quarter of the funds rate. A disturbance to the policy rule and the rate change observed in markets can differ.':({output:'Look at Q9, just after the peg ends. Which model has already returned to baseline while others are still approaching their troughs?',funds_rate:'The paths agree through Q8. To see where their policy rules take them next, move the slider to Q9.',core_inflation:'Hide the New Keynesian line to see the smaller movements. Why might a recursive VAR report rising prices early in a tightening?',ten_year:'The expected short-rate path beyond Q8 and the term premium both matter for a long yield. The small model has no long yield.',unemployment:'Compare the timing of peak unemployment with the output trough. The small model has no separate unemployment series.'})[v];
+ const tip=mode==='innovation'?'Check the first quarter of the funds rate. A disturbance to the policy rule and the rate change observed in markets can differ. Tick the box above to rescale the New Keynesian shock so that its rate does rise a full 100 bp.':({output:'Look at Q9, just after the peg ends. Which model has already returned to baseline while others are still approaching their troughs?',funds_rate:'The paths agree through Q8. To see where their policy rules take them next, move the slider to Q9.',core_inflation:'Hide the New Keynesian line to see the smaller movements. Why might a recursive VAR report rising prices early in a tightening?',ten_year:'The expected short-rate path beyond Q8 and the term premium both matter for a long yield. The small model has no long yield.',unemployment:'Compare the timing of peak unemployment with the output trough. The small model has no separate unemployment series.'})[v];
  $('note').innerHTML='<div class="meta">What to look for</div><p>'+tip+'</p>';draw()
 }
 function draw(){
  const svg=$('chart'),w=Math.max(245,Math.floor(svg.getBoundingClientRect().width)),h=w<500?262:304,l=49,r=w-14,t=17,b=h-29;
- const ids=eligible().filter(m=>sel.has(m)),vals=ids.flatMap(m=>D[exp][m][v]);let lo=Math.min(0,...vals),hi=Math.max(0,...vals);
+ const vals=S.flatMap(s=>s.a);let lo=Math.min(0,...vals),hi=Math.max(0,...vals);
  const raw=(hi-lo)/5||.01,base=10**Math.floor(Math.log10(raw)),step=[1,1.5,2,2.5,3,4,5,6,8,10].find(n=>n*base>=raw)*base;
  lo=Math.floor(lo/step)*step;hi=Math.ceil(hi/step)*step;if(hi===lo)hi+=step;
  const x=i=>l+(i-1)*(r-l)/19,y=a=>b-(a-lo)*(b-t)/(hi-lo);bounds={l,r,w};
  let g='';const line=(x1,y1,x2,y2,col,d='none')=>'<path d="M'+x1+','+y1+'L'+x2+','+y2+'" style="stroke:'+col+'" stroke-dasharray="'+d+'" fill="none"/>';
  const txt=(a,b,s,anc='middle')=>'<text x="'+a+'" y="'+b+'" text-anchor="'+anc+'" style="fill:var(--muted)">'+s+'</text>';
- if(exp==='peg')g+='<rect x="'+x(1)+'" y="'+(t-4)+'" width="'+(x(8.5)-l)+'" height="'+(b-t+4)+'" style="fill:var(--link);opacity:.08"/>';
+ if(mode!=='innovation')g+='<rect x="'+x(1)+'" y="'+(t-4)+'" width="'+(x(8.5)-l)+'" height="'+(b-t+4)+'" style="fill:var(--link);opacity:.08"/>';
  for(let j=0;j<=Math.round((hi-lo)/step);j++){let z=lo+j*step;g+=line(l,y(z),r,y(z),Math.abs(z)<1e-6?'var(--muted)':'var(--rule)');g+=txt(l-8,y(z)+4,Number(z.toFixed(3)).toString().replace('-','−'),'end')}
  for(const j of w<440?[1,4,8,12,16,20]:[1,2,4,6,8,10,12,14,16,18,20])g+=txt(x(j),b+21,(j===1?'Q':'')+j);
- if(exp==='peg')g+=line(x(8.5),t,x(8.5),b,'var(--muted)','3 3');
- for(const m of ids){let a=D[exp][m][v];g+='<polyline points="'+a.map((z,i)=>x(i+1)+','+y(z)).join(' ')+'" fill="none" style="stroke:'+M[m][1]+'" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="'+(M[m][2]||'none')+'"/>'}
+ if(mode!=='innovation')g+=line(x(8.5),t,x(8.5),b,'var(--muted)','3 3');
+ for(const s of S)g+='<polyline points="'+s.a.map((z,i)=>x(i+1)+','+y(z)).join(' ')+'" fill="none" style="stroke:'+s.col+'" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="'+(s.dash||'none')+'"/>';
  g+=line(x(q),t-8,x(q),b+3,'var(--ink)','2 2');
- for(const m of ids)g+='<circle cx="'+x(q)+'" cy="'+y(D[exp][m][v][q-1])+'" r="4.2" style="fill:'+M[m][1]+';stroke:var(--paper)" stroke-width="1.1"/>';
+ for(const s of S)g+='<circle cx="'+x(q)+'" cy="'+y(s.a[q-1])+'" r="4.2" style="fill:'+s.col+';stroke:var(--paper)" stroke-width="1.1"/>';
  svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.style.height=h+'px';svg.innerHTML=g;
- $('q').value=q;$('qnum').value=q;$('now').textContent='Q'+q;for(const m of eligible())$('val'+m).textContent=fmt(D[exp][m][v][q-1]);
+ $('q').value=q;$('qnum').value=q;$('now').textContent='Q'+q;
+ if(mode==='both')for(const s of S)$('val'+s.id).textContent=fmt(s.a[q-1]);
+ else for(const m of eligible())$('val'+m).textContent=fmt(get(mode,m)[q-1]);
 }
-for(const e of ['peg','innovation'])$(e).onclick=()=>{exp=e;q=1;render()};
+for(const e of ['peg','innovation','both'])$(e).onclick=()=>{mode=e;q=1;render()};
 $('measure').onchange=e=>{v=e.target.value;render()};$('q').oninput=e=>{q=+e.target.value;draw()};
+$('model').onchange=e=>{one=e.target.value;render()};$('norm').onchange=e=>{norm=e.target.checked;render()};
 $('all').onclick=()=>{sel=new Set(Object.keys(M));render()};$('focus').onclick=()=>{sel=new Set(eligible().filter(m=>m.startsWith('frbus')));render()};
-$('reset').onclick=()=>{v='output';$('measure').value=v;sel=new Set(['frbus_var','frbus_mce','var','nk']);$('peg').click()};
+$('reset').onclick=()=>{v='output';$('measure').value=v;sel=new Set(['frbus_var','frbus_mce','var','nk']);one='frbus_var';norm=false;$('peg').click()};
 $('chart').onpointerdown=e=>{let box=$('chart').getBoundingClientRect(),{l,r,w}=bounds;q=Math.max(1,Math.min(20,Math.round(1+19*((e.clientX-box.left)*w/box.width-l)/(r-l))));draw()};
 $('download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([source],{type:'text/csv'}));a.download='policy_shock_irfs.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000)};
 window.addEventListener('resize',draw);render();
