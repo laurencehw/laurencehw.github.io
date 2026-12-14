@@ -1,0 +1,1100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>What does a 100 bp tightening mean? — Laurence Wilse-Samson</title>
+<meta name="description" content="A ten-minute class exercise from Chapter 16 of Institutionalist Macro: one funds-rate path, held 100 basis points above baseline for eight quarters, run through FRB/US, a recursive VAR and the three-equation New Keynesian model, with worked answers.">
+<meta name="author" content="Laurence Wilse-Samson">
+<link rel="stylesheet" href="/style.css">
+<link rel="canonical" href="https://lwilsesamson.com/tools/policy-lab/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Laurence Wilse-Samson">
+<meta property="og:title" content="What does a 100 bp tightening mean? — Laurence Wilse-Samson">
+<meta property="og:description" content="A ten-minute class exercise from Chapter 16 of Institutionalist Macro: one funds-rate path, held 100 basis points above baseline for eight quarters, run through FRB/US, a recursive VAR and the three-equation New Keynesian model, with worked answers.">
+<meta property="og:url" content="https://lwilsesamson.com/tools/policy-lab/">
+<meta property="og:image" content="https://lwilsesamson.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Laurence Wilse-Samson — economist, New York">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What does a 100 bp tightening mean? — Laurence Wilse-Samson">
+<meta name="twitter:description" content="A ten-minute class exercise from Chapter 16 of Institutionalist Macro: one funds-rate path, held 100 basis points above baseline for eight quarters, run through FRB/US, a recursive VAR and the three-equation New Keynesian model, with worked answers.">
+<meta name="twitter:image" content="https://lwilsesamson.com/og.png">
+</head>
+<body>
+<header class="site">
+  <a class="name" href="/">Laurence Wilse-Samson</a>
+  <a href="/research/">Research</a>
+  <a href="/teaching/">Teaching</a>
+  <a href="/textbooks/">Textbook experiments</a>
+  <a href="/tools/" aria-current="page">Tools</a>
+  <a href="/cv/">CV</a>
+</header>
+<main>
+<style>
+.pl { font-variant-numeric: tabular-nums; --m1: #006b64; --m2: #84570b; --m3: #93466c; --m4: #14498a; --m5: #53477c; --m6: #b24418; }
+@media (prefers-color-scheme: dark) { .pl { --m1: #4fc3b6; --m2: #d9a441; --m3: #e08bb5; --m4: #7fb0ee; --m5: #b3a5e6; --m6: #f4a67e; } }
+.pl .row, .pl .bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.pl .meta { font-family: var(--sans); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--link); }
+.pl button, .pl select, .pl input { font: inherit; cursor: pointer; accent-color: var(--link); }
+.pl button, .pl select { font-family: var(--sans); font-size: 0.85rem; font-weight: 600; padding: 0.5rem 0.8rem; background: transparent; border: 1px solid var(--rule); border-radius: 4px; color: var(--ink); }
+.pl button[aria-pressed=true] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.pl button:hover, .pl select:hover { border-color: var(--link); }
+.pl :focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.pl #tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 1.2rem 0 0.5rem; }
+.pl #desc { font-family: var(--sans); font-size: 0.9rem; color: var(--muted); min-height: 2.7rem; }
+.pl .figure { border-top: 1px solid var(--ink); padding: 0.9rem 0 0; }
+.pl .figure h2 { margin: 0; }
+.pl #chart { width: 100%; display: block; touch-action: pan-y; cursor: crosshair; font: 12px var(--sans); margin-top: 6px; overflow: visible; }
+.pl .small, .pl #unit, .pl .cap { font-family: var(--sans); font-size: 0.8rem; color: var(--muted); }
+.pl .qrow { display: flex; align-items: center; gap: 14px; margin: 5px 0 14px; font-family: var(--sans); }
+.pl input[type=range] { width: 100%; flex: 1; min-width: 55px; }
+.pl .qrow label { min-width: 84px; font-size: 0.85rem; font-weight: 600; }
+.pl .qrow output { color: var(--link); }
+.pl table { width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: 0.85rem; }
+.pl th, .pl td { padding: 8px 6px; border-bottom: 1px solid var(--rule); text-align: right; }
+.pl th { font-size: 0.75rem; color: var(--muted); font-weight: 600; }
+.pl th:first-child, .pl td:first-child { text-align: left; padding-left: 0; }
+.pl td label { display: flex; align-items: center; gap: 7px; cursor: pointer; }
+.pl td input { margin: 0; width: 16px; height: 16px; flex-shrink: 0; }
+.pl td svg { flex-shrink: 0; }
+.pl td:nth-child(2) { font-weight: 700; }
+.pl tr.off td { color: var(--muted); }
+.pl .bar { margin: 12px 0; }
+.pl .bar button { font-size: 0.75rem; padding: 0.3rem 0.65rem; }
+.pl #note { margin-top: 1rem; border-left: 3px solid var(--link); padding: 0.2rem 0 0.2rem 0.85rem; }
+.pl #note p { margin: 0.3rem 0 0; }
+.pl article { margin: 1.7rem 0 1rem; }
+.pl article h3 { margin: 0.5rem 0; }
+.pl details { border-top: 1px solid var(--rule); padding: 0.8rem 0; }
+.pl details p { font-size: 0.95rem; }
+.pl summary { cursor: pointer; font-family: var(--sans); font-weight: 600; }
+.pl #download { font-size: 0.8rem; }
+@media (max-width: 620px) { .pl #tabs { display: grid; grid-template-columns: 1fr 1fr; } .pl th, .pl td { font-size: 0.75rem; padding: 8px 3px; } .pl td svg { width: 18px; } .pl td:first-child { max-width: 142px; } .pl .bar .small { width: 100%; } }
+@media print { .pl .bar, .pl #tabs button[aria-pressed=false], .pl input, .pl #download { display: none; } .pl article, .pl details { break-inside: avoid; } }
+</style>
+<div class="pl">
+<h1>What does a 100 bp tightening mean?</h1>
+<p class="lede">A ten-minute class exercise from Chapter 16 of <a href="https://laurence-wilse-samson.gitbook.io/textbooks">Institutionalist Macro</a>. A central bank can surprise markets once, or keep the policy rate a percentage point above baseline for two years. Which experiment puts the larger dent in output, and when?</p>
+<noscript><p>Turn on JavaScript to use the charts.</p></noscript>
+<div id="tabs" role="group" aria-label="Policy experiment"><button id="peg" aria-pressed="true">Eight-quarter peg</button><button id="innovation" aria-pressed="false">One-time surprise</button></div>
+<p id="desc"></p>
+<section class="figure">
+<div class="row"><div><h2 id="heading">Output</h2><div id="unit"></div></div>
+<select aria-label="Outcome" id="measure"><option value="output">Output</option><option value="funds_rate">Federal funds rate</option><option value="core_inflation">Inflation</option><option value="unemployment">Unemployment rate</option><option value="ten_year">10-year yield</option></select></div>
+<svg role="img" id="chart" aria-label="Quarterly responses with numerical values in the table below"></svg>
+<div class="qrow"><label for="q">Quarter &nbsp;<output id="qnum">1</output></label><input min="1" max="20" type="range" id="q" value="1" step="1"><span class="small">20</span></div>
+<table aria-label="Response by model"><thead><tr><th scope="col">Model or expectations</th><th id="now" scope="col">Q1</th><th scope="col">Low · Q</th><th scope="col">High · Q</th></tr></thead><tbody id="rows"></tbody></table>
+<div class="bar"><span class="small" id="sample"></span><div><button id="all">Show all</button> <button id="focus">FRB/US only</button> <button id="reset">Reset</button></div></div>
+<div id="note" aria-live="polite"></div>
+</section>
+<article><div class="meta">Ten-minute exercise</div>
+<h3>Draft three sentences for the committee.</h3>
+<ol><li>For the peg, compare the largest output losses in FRB/US under VAR and full model-consistent expectations. Name the quarters. Which assumption changed?</li>
+<li>Keep the peg. Compare the New Keynesian model with FRB/US under full model-consistent expectations in Q1 and Q9. Why does perfect foresight alone fail to explain the difference?</li>
+<li>Switch to the one-time surprise. Read the funds rate in Q1. What would it take to make the New Keynesian rate rise by exactly 100 basis points on impact?</li></ol>
+</article>
+<details id="answers"><summary>Worked answer and marking guide</summary>
+<p><b>1 · Two points.</b> Under VAR expectations the largest loss is 1.18% in Q11. With full model-consistent expectations it is 0.51% in Q10. The change in how agents form expectations also affects the expected path of rates after Q8. Give one point for the pair of troughs and one for the mechanism.</p>
+<p><b>2 · Two points.</b> The New Keynesian gap is −4.78% in Q1 and zero in Q9. Full MCE gives about −0.04% and −0.51%. Both allow agents to look ahead. The small model lacks slow adjustment and inherited states. FRB/US also has a different rate path after Q8. Award credit for the numbers and for naming a difference besides foresight. The comparison cannot isolate a single friction.</p>
+<p><b>3 · Two points.</b> In the small model, a 100 bp rule disturbance moves the rate 60.61 bp as lower output and inflation feed back into policy. With the chapter’s linear calibration, multiply the disturbance by 1.65. A 165 bp disturbance produces a 100 bp rate increase and a −0.25% gap for one quarter. Award one point for the distinction and one for the rescaling.</p>
+<p><b>Extension.</b> In the recursive VAR the price response initially rises. Inspect the inflation series in Q6 and Q15 and identify the assumption you would test before calling the rise causal.</p>
+</details>
+<details><summary>Reading the models and the units</summary>
+<p><b>FRB/US</b> is the Federal Reserve Board’s large-scale model. VAR expectations use historical relationships. MCAP gives financial markets model-consistent expectations. MCAP + WP extends this to wage and price setters. Full MCE extends it throughout the forward-looking blocks. The <b>recursive VAR</b> is a separate statistical model estimated on 1965 Q3 to 1995 Q2 with four lags. Its peg requires eight successive policy innovations. Agents in the small <b>New Keynesian model</b> see the full peg in advance.</p>
+<p>All lines give deviations from each model’s baseline. Output is real GDP in FRB/US and the recursive VAR, and the output gap in the small model with unchanged natural output. Inflation is annualized quarterly core PCE inflation in the first two, and generic annualized inflation in the small model. A percentage point is 100 basis points. Low and high show extrema over Q1–Q20 with the first quarter of a tie. Series unavailable in the source are omitted.</p>
+<p>For a one-period disturbance v, in quarterly percentage points, the small model implies x = −v/(1 + 0.5 + 1.5 × 0.1), π = 0.1x, and i = v + 0.5x + 1.5π. Set v = 0.25 and multiply i by four for the annualized rate. For the peg, solve backward from zero in Q9 using x(t) = x(t+1) − [0.25 − π(t+1)] and π(t) = 0.99π(t+1) + 0.1x(t).</p>
+</details>
+<details><summary>Source, checks and data</summary>
+<p id="source">Source: Laurence Wilse-Samson, <i>Institutionalist Macro: An American Approach</i>, <a href="https://laurence-wilse-samson.gitbook.io/textbooks/part-iv-policy/ch16_largescalemodels">§16.11 and Table 16.3</a>, December 2026. The charts show the 920 saved values behind that table and Figure 16.3; nothing is simulated in the browser. The 320 values for the recursive VAR and the small New Keynesian model can be reproduced from the book’s code and its stored FRED input. The 600 FRB/US values are my stored runs of the Board’s public pyfrbus package (version 1.1.1, LONGBASE of August 2026).</p>
+<p>Use the checkboxes to isolate models. The vertical scale adjusts to the visible lines. Move the quarter slider, use its arrow keys, or tap the plot to read a value. The download includes both experiments at source precision.</p>
+<button id="download">Download the full response table · CSV</button>
+</details>
+<p class="cap">Read with <a href="https://laurence-wilse-samson.gitbook.io/textbooks/part-iv-policy/ch16_largescalemodels">Chapter 16</a>, §16.11, and <a href="https://laurence-wilse-samson.gitbook.io/textbooks/technical-appendices/appendix_h_newkeynesian">Appendix H</a>.</p>
+</div>
+<script>
+const source=`experiment,model,quarter,variable,value
+peg,frbus_var,1,funds_rate,1.0
+peg,frbus_var,2,funds_rate,1.0
+peg,frbus_var,3,funds_rate,1.0
+peg,frbus_var,4,funds_rate,1.0
+peg,frbus_var,5,funds_rate,1.0
+peg,frbus_var,6,funds_rate,1.0
+peg,frbus_var,7,funds_rate,1.0
+peg,frbus_var,8,funds_rate,1.0
+peg,frbus_var,9,funds_rate,0.687776
+peg,frbus_var,10,funds_rate,0.412621
+peg,frbus_var,11,funds_rate,0.174269
+peg,frbus_var,12,funds_rate,-0.02548
+peg,frbus_var,13,funds_rate,-0.188799
+peg,frbus_var,14,funds_rate,-0.317747
+peg,frbus_var,15,funds_rate,-0.415437
+peg,frbus_var,16,funds_rate,-0.484954
+peg,frbus_var,17,funds_rate,-0.529628
+peg,frbus_var,18,funds_rate,-0.552824
+peg,frbus_var,19,funds_rate,-0.55786
+peg,frbus_var,20,funds_rate,-0.547917
+peg,frbus_var,1,output,0.000789
+peg,frbus_var,2,output,-0.15746
+peg,frbus_var,3,output,-0.275587
+peg,frbus_var,4,output,-0.451499
+peg,frbus_var,5,output,-0.568242
+peg,frbus_var,6,output,-0.69703
+peg,frbus_var,7,output,-0.817022
+peg,frbus_var,8,output,-0.941133
+peg,frbus_var,9,output,-1.063896
+peg,frbus_var,10,output,-1.137387
+peg,frbus_var,11,output,-1.178802
+peg,frbus_var,12,output,-1.174066
+peg,frbus_var,13,output,-1.147975
+peg,frbus_var,14,output,-1.100727
+peg,frbus_var,15,output,-1.040094
+peg,frbus_var,16,output,-0.968425
+peg,frbus_var,17,output,-0.88958
+peg,frbus_var,18,output,-0.806641
+peg,frbus_var,19,output,-0.722325
+peg,frbus_var,20,output,-0.638885
+peg,frbus_var,1,unemployment,-0.000314
+peg,frbus_var,2,unemployment,0.086896
+peg,frbus_var,3,unemployment,0.157882
+peg,frbus_var,4,unemployment,0.244607
+peg,frbus_var,5,unemployment,0.307307
+peg,frbus_var,6,unemployment,0.3716
+peg,frbus_var,7,unemployment,0.428878
+peg,frbus_var,8,unemployment,0.484949
+peg,frbus_var,9,unemployment,0.538359
+peg,frbus_var,10,unemployment,0.563164
+peg,frbus_var,11,unemployment,0.569569
+peg,frbus_var,12,unemployment,0.556419
+peg,frbus_var,13,unemployment,0.534753
+peg,frbus_var,14,unemployment,0.504731
+peg,frbus_var,15,unemployment,0.46975
+peg,frbus_var,16,unemployment,0.430782
+peg,frbus_var,17,unemployment,0.389314
+peg,frbus_var,18,unemployment,0.346487
+peg,frbus_var,19,unemployment,0.303306
+peg,frbus_var,20,unemployment,0.260638
+peg,frbus_var,1,core_inflation,0.0
+peg,frbus_var,2,core_inflation,-0.010199
+peg,frbus_var,3,core_inflation,-0.022635
+peg,frbus_var,4,core_inflation,-0.029908
+peg,frbus_var,5,core_inflation,-0.040537
+peg,frbus_var,6,core_inflation,-0.049377
+peg,frbus_var,7,core_inflation,-0.058212
+peg,frbus_var,8,core_inflation,-0.066774
+peg,frbus_var,9,core_inflation,-0.075572
+peg,frbus_var,10,core_inflation,-0.081368
+peg,frbus_var,11,core_inflation,-0.083935
+peg,frbus_var,12,core_inflation,-0.085353
+peg,frbus_var,13,core_inflation,-0.084875
+peg,frbus_var,14,core_inflation,-0.083453
+peg,frbus_var,15,core_inflation,-0.081369
+peg,frbus_var,16,core_inflation,-0.078982
+peg,frbus_var,17,core_inflation,-0.076432
+peg,frbus_var,18,core_inflation,-0.073849
+peg,frbus_var,19,core_inflation,-0.071316
+peg,frbus_var,20,core_inflation,-0.068885
+peg,frbus_var,1,ten_year,0.331495
+peg,frbus_var,2,ten_year,0.27625
+peg,frbus_var,3,ten_year,0.426515
+peg,frbus_var,4,ten_year,0.369594
+peg,frbus_var,5,ten_year,0.409729
+peg,frbus_var,6,ten_year,0.433991
+peg,frbus_var,7,ten_year,0.459845
+peg,frbus_var,8,ten_year,0.482833
+peg,frbus_var,9,ten_year,0.402471
+peg,frbus_var,10,ten_year,0.350548
+peg,frbus_var,11,ten_year,0.261351
+peg,frbus_var,12,ten_year,0.205762
+peg,frbus_var,13,ten_year,0.150291
+peg,frbus_var,14,ten_year,0.101543
+peg,frbus_var,15,ten_year,0.058307
+peg,frbus_var,16,ten_year,0.02146
+peg,frbus_var,17,ten_year,-0.00955
+peg,frbus_var,18,ten_year,-0.034994
+peg,frbus_var,19,ten_year,-0.055225
+peg,frbus_var,20,ten_year,-0.070671
+peg,frbus_mcap,1,funds_rate,1.0
+peg,frbus_mcap,2,funds_rate,1.0
+peg,frbus_mcap,3,funds_rate,1.0
+peg,frbus_mcap,4,funds_rate,1.0
+peg,frbus_mcap,5,funds_rate,1.0
+peg,frbus_mcap,6,funds_rate,1.0
+peg,frbus_mcap,7,funds_rate,1.0
+peg,frbus_mcap,8,funds_rate,1.0
+peg,frbus_mcap,9,funds_rate,0.772082
+peg,frbus_mcap,10,funds_rate,0.581133
+peg,frbus_mcap,11,funds_rate,0.423799
+peg,frbus_mcap,12,funds_rate,0.296759
+peg,frbus_mcap,13,funds_rate,0.196013
+peg,frbus_mcap,14,funds_rate,0.117686
+peg,frbus_mcap,15,funds_rate,0.058074
+peg,frbus_mcap,16,funds_rate,0.013878
+peg,frbus_mcap,17,funds_rate,-0.017821
+peg,frbus_mcap,18,funds_rate,-0.039557
+peg,frbus_mcap,19,funds_rate,-0.053489
+peg,frbus_mcap,20,funds_rate,-0.061427
+peg,frbus_mcap,1,output,0.000844
+peg,frbus_mcap,2,output,-0.124891
+peg,frbus_mcap,3,output,-0.222604
+peg,frbus_mcap,4,output,-0.327355
+peg,frbus_mcap,5,output,-0.390534
+peg,frbus_mcap,6,output,-0.440159
+peg,frbus_mcap,7,output,-0.474071
+peg,frbus_mcap,8,output,-0.495236
+peg,frbus_mcap,9,output,-0.504197
+peg,frbus_mcap,10,output,-0.491755
+peg,frbus_mcap,11,output,-0.466081
+peg,frbus_mcap,12,output,-0.429627
+peg,frbus_mcap,13,output,-0.390024
+peg,frbus_mcap,14,output,-0.349518
+peg,frbus_mcap,15,output,-0.310244
+peg,frbus_mcap,16,output,-0.27324
+peg,frbus_mcap,17,output,-0.239212
+peg,frbus_mcap,18,output,-0.208539
+peg,frbus_mcap,19,output,-0.18135
+peg,frbus_mcap,20,output,-0.157604
+peg,frbus_mcap,1,unemployment,-0.000338
+peg,frbus_mcap,2,unemployment,0.073127
+peg,frbus_mcap,3,unemployment,0.133924
+peg,frbus_mcap,4,unemployment,0.188335
+peg,frbus_mcap,5,unemployment,0.224321
+peg,frbus_mcap,6,unemployment,0.251327
+peg,frbus_mcap,7,unemployment,0.268624
+peg,frbus_mcap,8,unemployment,0.278137
+peg,frbus_mcap,9,unemployment,0.280863
+peg,frbus_mcap,10,unemployment,0.268744
+peg,frbus_mcap,11,unemployment,0.247752
+peg,frbus_mcap,12,unemployment,0.222691
+peg,frbus_mcap,13,unemployment,0.197118
+peg,frbus_mcap,14,unemployment,0.17196
+peg,frbus_mcap,15,unemployment,0.148056
+peg,frbus_mcap,16,unemployment,0.125768
+peg,frbus_mcap,17,unemployment,0.105307
+peg,frbus_mcap,18,unemployment,0.086767
+peg,frbus_mcap,19,unemployment,0.070157
+peg,frbus_mcap,20,unemployment,0.05544
+peg,frbus_mcap,1,core_inflation,0.0
+peg,frbus_mcap,2,core_inflation,-0.010346
+peg,frbus_mcap,3,core_inflation,-0.021634
+peg,frbus_mcap,4,core_inflation,-0.026625
+peg,frbus_mcap,5,core_inflation,-0.033287
+peg,frbus_mcap,6,core_inflation,-0.038024
+peg,frbus_mcap,7,core_inflation,-0.041722
+peg,frbus_mcap,8,core_inflation,-0.044579
+peg,frbus_mcap,9,core_inflation,-0.046843
+peg,frbus_mcap,10,core_inflation,-0.046764
+peg,frbus_mcap,11,core_inflation,-0.04513
+peg,frbus_mcap,12,core_inflation,-0.043638
+peg,frbus_mcap,13,core_inflation,-0.041883
+peg,frbus_mcap,14,core_inflation,-0.040153
+peg,frbus_mcap,15,core_inflation,-0.038537
+peg,frbus_mcap,16,core_inflation,-0.037076
+peg,frbus_mcap,17,core_inflation,-0.035762
+peg,frbus_mcap,18,core_inflation,-0.034573
+peg,frbus_mcap,19,core_inflation,-0.033484
+peg,frbus_mcap,20,core_inflation,-0.032466
+peg,frbus_mcap,1,ten_year,0.333125
+peg,frbus_mcap,2,ten_year,0.312461
+peg,frbus_mcap,3,ten_year,0.288797
+peg,frbus_mcap,4,ten_year,0.262608
+peg,frbus_mcap,5,ten_year,0.233727
+peg,frbus_mcap,6,ten_year,0.202833
+peg,frbus_mcap,7,ten_year,0.170175
+peg,frbus_mcap,8,ten_year,0.136029
+peg,frbus_mcap,9,ten_year,0.100608
+peg,frbus_mcap,10,ten_year,0.071177
+peg,frbus_mcap,11,ten_year,0.047174
+peg,frbus_mcap,12,ten_year,0.027959
+peg,frbus_mcap,13,ten_year,0.012924
+peg,frbus_mcap,14,ten_year,0.001422
+peg,frbus_mcap,15,ten_year,-0.007136
+peg,frbus_mcap,16,ten_year,-0.013281
+peg,frbus_mcap,17,ten_year,-0.017477
+peg,frbus_mcap,18,ten_year,-0.020126
+peg,frbus_mcap,19,ten_year,-0.021566
+peg,frbus_mcap,20,ten_year,-0.022082
+peg,frbus_mcapwp,1,funds_rate,1.0
+peg,frbus_mcapwp,2,funds_rate,1.0
+peg,frbus_mcapwp,3,funds_rate,1.0
+peg,frbus_mcapwp,4,funds_rate,1.0
+peg,frbus_mcapwp,5,funds_rate,1.0
+peg,frbus_mcapwp,6,funds_rate,1.0
+peg,frbus_mcapwp,7,funds_rate,1.0
+peg,frbus_mcapwp,8,funds_rate,1.0
+peg,frbus_mcapwp,9,funds_rate,0.772371
+peg,frbus_mcapwp,10,funds_rate,0.582214
+peg,frbus_mcapwp,11,funds_rate,0.425882
+peg,frbus_mcapwp,12,funds_rate,0.299846
+peg,frbus_mcapwp,13,funds_rate,0.199918
+peg,frbus_mcapwp,14,funds_rate,0.122182
+peg,frbus_mcapwp,15,funds_rate,0.06298
+peg,frbus_mcapwp,16,funds_rate,0.019048
+peg,frbus_mcapwp,17,funds_rate,-0.012489
+peg,frbus_mcapwp,18,funds_rate,-0.034125
+peg,frbus_mcapwp,19,funds_rate,-0.047987
+peg,frbus_mcapwp,20,funds_rate,-0.055863
+peg,frbus_mcapwp,1,output,0.000119
+peg,frbus_mcapwp,2,output,-0.126424
+peg,frbus_mcapwp,3,output,-0.22464
+peg,frbus_mcapwp,4,output,-0.330139
+peg,frbus_mcapwp,5,output,-0.393931
+peg,frbus_mcapwp,6,output,-0.444102
+peg,frbus_mcapwp,7,output,-0.47836
+peg,frbus_mcapwp,8,output,-0.499784
+peg,frbus_mcapwp,9,output,-0.508837
+peg,frbus_mcapwp,10,output,-0.496467
+peg,frbus_mcapwp,11,output,-0.47085
+peg,frbus_mcapwp,12,output,-0.434364
+peg,frbus_mcapwp,13,output,-0.394654
+peg,frbus_mcapwp,14,output,-0.353975
+peg,frbus_mcapwp,15,output,-0.314485
+peg,frbus_mcapwp,16,output,-0.277219
+peg,frbus_mcapwp,17,output,-0.242899
+peg,frbus_mcapwp,18,output,-0.21192
+peg,frbus_mcapwp,19,output,-0.184426
+peg,frbus_mcapwp,20,output,-0.160391
+peg,frbus_mcapwp,1,unemployment,-3.2e-05
+peg,frbus_mcapwp,2,unemployment,0.073659
+peg,frbus_mcapwp,3,unemployment,0.134554
+peg,frbus_mcapwp,4,unemployment,0.189169
+peg,frbus_mcapwp,5,unemployment,0.225275
+peg,frbus_mcapwp,6,unemployment,0.252382
+peg,frbus_mcapwp,7,unemployment,0.269704
+peg,frbus_mcapwp,8,unemployment,0.279231
+peg,frbus_mcapwp,9,unemployment,0.281929
+peg,frbus_mcapwp,10,unemployment,0.269822
+peg,frbus_mcapwp,11,unemployment,0.248885
+peg,frbus_mcapwp,12,unemployment,0.223879
+peg,frbus_mcapwp,13,unemployment,0.198365
+peg,frbus_mcapwp,14,unemployment,0.173259
+peg,frbus_mcapwp,15,unemployment,0.14941
+peg,frbus_mcapwp,16,unemployment,0.127173
+peg,frbus_mcapwp,17,unemployment,0.106764
+peg,frbus_mcapwp,18,unemployment,0.08828
+peg,frbus_mcapwp,19,unemployment,0.071735
+peg,frbus_mcapwp,20,unemployment,0.05709
+peg,frbus_mcapwp,1,core_inflation,-0.014039
+peg,frbus_mcapwp,2,core_inflation,-0.023748
+peg,frbus_mcapwp,3,core_inflation,-0.030285
+peg,frbus_mcapwp,4,core_inflation,-0.034515
+peg,frbus_mcapwp,5,core_inflation,-0.037067
+peg,frbus_mcapwp,6,core_inflation,-0.038395
+peg,frbus_mcapwp,7,core_inflation,-0.038853
+peg,frbus_mcapwp,8,core_inflation,-0.038706
+peg,frbus_mcapwp,9,core_inflation,-0.03815
+peg,frbus_mcapwp,10,core_inflation,-0.037329
+peg,frbus_mcapwp,11,core_inflation,-0.036352
+peg,frbus_mcapwp,12,core_inflation,-0.035296
+peg,frbus_mcapwp,13,core_inflation,-0.034212
+peg,frbus_mcapwp,14,core_inflation,-0.033135
+peg,frbus_mcapwp,15,core_inflation,-0.032082
+peg,frbus_mcapwp,16,core_inflation,-0.03106
+peg,frbus_mcapwp,17,core_inflation,-0.030068
+peg,frbus_mcapwp,18,core_inflation,-0.029102
+peg,frbus_mcapwp,19,core_inflation,-0.028157
+peg,frbus_mcapwp,20,core_inflation,-0.027228
+peg,frbus_mcapwp,1,ten_year,0.335871
+peg,frbus_mcapwp,2,ten_year,0.315279
+peg,frbus_mcapwp,3,ten_year,0.291673
+peg,frbus_mcapwp,4,ten_year,0.265535
+peg,frbus_mcapwp,5,ten_year,0.236694
+peg,frbus_mcapwp,6,ten_year,0.205829
+peg,frbus_mcapwp,7,ten_year,0.17319
+peg,frbus_mcapwp,8,ten_year,0.139058
+peg,frbus_mcapwp,9,ten_year,0.103648
+peg,frbus_mcapwp,10,ten_year,0.074218
+peg,frbus_mcapwp,11,ten_year,0.05019
+peg,frbus_mcapwp,12,ten_year,0.030919
+peg,frbus_mcapwp,13,ten_year,0.015796
+peg,frbus_mcapwp,14,ten_year,0.004181
+peg,frbus_mcapwp,15,ten_year,-0.004507
+peg,frbus_mcapwp,16,ten_year,-0.010795
+peg,frbus_mcapwp,17,ten_year,-0.015141
+peg,frbus_mcapwp,18,ten_year,-0.017943
+peg,frbus_mcapwp,19,ten_year,-0.019538
+peg,frbus_mcapwp,20,ten_year,-0.02021
+peg,frbus_mce,1,funds_rate,1.0
+peg,frbus_mce,2,funds_rate,1.0
+peg,frbus_mce,3,funds_rate,1.0
+peg,frbus_mce,4,funds_rate,1.0
+peg,frbus_mce,5,funds_rate,1.0
+peg,frbus_mce,6,funds_rate,1.0
+peg,frbus_mce,7,funds_rate,1.0
+peg,frbus_mce,8,funds_rate,1.0
+peg,frbus_mce,9,funds_rate,0.767788
+peg,frbus_mce,10,funds_rate,0.570567
+peg,frbus_mce,11,funds_rate,0.404448
+peg,frbus_mce,12,funds_rate,0.265844
+peg,frbus_mce,13,funds_rate,0.151433
+peg,frbus_mce,14,funds_rate,0.058181
+peg,frbus_mce,15,funds_rate,-0.016673
+peg,frbus_mce,16,funds_rate,-0.075622
+peg,frbus_mce,17,funds_rate,-0.120913
+peg,frbus_mce,18,funds_rate,-0.154551
+peg,frbus_mce,19,funds_rate,-0.178322
+peg,frbus_mce,20,funds_rate,-0.193807
+peg,frbus_mce,1,output,-0.042671
+peg,frbus_mce,2,output,-0.140207
+peg,frbus_mce,3,output,-0.225398
+peg,frbus_mce,4,output,-0.306539
+peg,frbus_mce,5,output,-0.367297
+peg,frbus_mce,6,output,-0.419075
+peg,frbus_mce,7,output,-0.458754
+peg,frbus_mce,8,output,-0.487596
+peg,frbus_mce,9,output,-0.505596
+peg,frbus_mce,10,output,-0.51349
+peg,frbus_mce,11,output,-0.512978
+peg,frbus_mce,12,output,-0.505488
+peg,frbus_mce,13,output,-0.492559
+peg,frbus_mce,14,output,-0.475363
+peg,frbus_mce,15,output,-0.454967
+peg,frbus_mce,16,output,-0.432258
+peg,frbus_mce,17,output,-0.407989
+peg,frbus_mce,18,output,-0.382778
+peg,frbus_mce,19,output,-0.357137
+peg,frbus_mce,20,output,-0.331484
+peg,frbus_mce,1,unemployment,0.030894
+peg,frbus_mce,2,unemployment,0.08598
+peg,frbus_mce,3,unemployment,0.133674
+peg,frbus_mce,4,unemployment,0.179336
+peg,frbus_mce,5,unemployment,0.212561
+peg,frbus_mce,6,unemployment,0.238748
+peg,frbus_mce,7,unemployment,0.256403
+peg,frbus_mce,8,unemployment,0.267043
+peg,frbus_mce,9,unemployment,0.271346
+peg,frbus_mce,10,unemployment,0.270301
+peg,frbus_mce,11,unemployment,0.265165
+peg,frbus_mce,12,unemployment,0.256862
+peg,frbus_mce,13,unemployment,0.246233
+peg,frbus_mce,14,unemployment,0.23384
+peg,frbus_mce,15,unemployment,0.220158
+peg,frbus_mce,16,unemployment,0.205554
+peg,frbus_mce,17,unemployment,0.190338
+peg,frbus_mce,18,unemployment,0.174766
+peg,frbus_mce,19,unemployment,0.159065
+peg,frbus_mce,20,unemployment,0.143432
+peg,frbus_mce,1,core_inflation,-0.020277
+peg,frbus_mce,2,core_inflation,-0.034299
+peg,frbus_mce,3,core_inflation,-0.043856
+peg,frbus_mce,4,core_inflation,-0.050234
+peg,frbus_mce,5,core_inflation,-0.054345
+peg,frbus_mce,6,core_inflation,-0.056842
+peg,frbus_mce,7,core_inflation,-0.058195
+peg,frbus_mce,8,core_inflation,-0.058741
+peg,frbus_mce,9,core_inflation,-0.058725
+peg,frbus_mce,10,core_inflation,-0.05832
+peg,frbus_mce,11,core_inflation,-0.057656
+peg,frbus_mce,12,core_inflation,-0.05682
+peg,frbus_mce,13,core_inflation,-0.055873
+peg,frbus_mce,14,core_inflation,-0.05485
+peg,frbus_mce,15,core_inflation,-0.053775
+peg,frbus_mce,16,core_inflation,-0.052658
+peg,frbus_mce,17,core_inflation,-0.051505
+peg,frbus_mce,18,core_inflation,-0.050317
+peg,frbus_mce,19,core_inflation,-0.049095
+peg,frbus_mce,20,core_inflation,-0.047839
+peg,frbus_mce,1,ten_year,0.317656
+peg,frbus_mce,2,ten_year,0.295692
+peg,frbus_mce,3,ten_year,0.271222
+peg,frbus_mce,4,ten_year,0.244434
+peg,frbus_mce,5,ten_year,0.215367
+peg,frbus_mce,6,ten_year,0.18431
+peg,frbus_mce,7,ten_year,0.151426
+peg,frbus_mce,8,ten_year,0.116923
+peg,frbus_mce,9,ten_year,0.080979
+peg,frbus_mce,10,ten_year,0.050966
+peg,frbus_mce,11,ten_year,0.026177
+peg,frbus_mce,12,ten_year,0.005963
+peg,frbus_mce,13,ten_year,-0.010265
+peg,frbus_mce,14,ten_year,-0.02304
+peg,frbus_mce,15,ten_year,-0.032842
+peg,frbus_mce,16,ten_year,-0.0401
+peg,frbus_mce,17,ten_year,-0.045198
+peg,frbus_mce,18,ten_year,-0.048475
+peg,frbus_mce,19,ten_year,-0.050232
+peg,frbus_mce,20,ten_year,-0.050733
+innovation,frbus_var,1,funds_rate,1.000104
+innovation,frbus_var,2,funds_rate,0.825999
+innovation,frbus_var,3,funds_rate,0.663651
+innovation,frbus_var,4,funds_rate,0.505472
+innovation,frbus_var,5,funds_rate,0.363731
+innovation,frbus_var,6,funds_rate,0.237054
+innovation,frbus_var,7,funds_rate,0.127684
+innovation,frbus_var,8,funds_rate,0.034394
+innovation,frbus_var,9,funds_rate,-0.043059
+innovation,frbus_var,10,funds_rate,-0.105519
+innovation,frbus_var,11,funds_rate,-0.154024
+innovation,frbus_var,12,funds_rate,-0.189828
+innovation,frbus_var,13,funds_rate,-0.214289
+innovation,frbus_var,14,funds_rate,-0.228828
+innovation,frbus_var,15,funds_rate,-0.234874
+innovation,frbus_var,16,funds_rate,-0.233822
+innovation,frbus_var,17,funds_rate,-0.226999
+innovation,frbus_var,18,funds_rate,-0.215643
+innovation,frbus_var,19,funds_rate,-0.200878
+innovation,frbus_var,20,funds_rate,-0.183712
+innovation,frbus_var,1,output,0.000789
+innovation,frbus_var,2,output,-0.157614
+innovation,frbus_var,3,output,-0.248612
+innovation,frbus_var,4,output,-0.379575
+innovation,frbus_var,5,output,-0.422784
+innovation,frbus_var,6,output,-0.463588
+innovation,frbus_var,7,output,-0.478871
+innovation,frbus_var,8,output,-0.486705
+innovation,frbus_var,9,output,-0.482319
+innovation,frbus_var,10,output,-0.468471
+innovation,frbus_var,11,output,-0.446769
+innovation,frbus_var,12,output,-0.419146
+innovation,frbus_var,13,output,-0.387332
+innovation,frbus_var,14,output,-0.352895
+innovation,frbus_var,15,output,-0.317196
+innovation,frbus_var,16,output,-0.281363
+innovation,frbus_var,17,output,-0.246312
+innovation,frbus_var,18,output,-0.212766
+innovation,frbus_var,19,output,-0.181269
+innovation,frbus_var,20,output,-0.15221
+innovation,frbus_var,1,unemployment,-0.000314
+innovation,frbus_var,2,unemployment,0.086959
+innovation,frbus_var,3,unemployment,0.142963
+innovation,frbus_var,4,unemployment,0.2038
+innovation,frbus_var,5,unemployment,0.227126
+innovation,frbus_var,6,unemployment,0.245309
+innovation,frbus_var,7,unemployment,0.24962
+innovation,frbus_var,8,unemployment,0.248567
+innovation,frbus_var,9,unemployment,0.241377
+innovation,frbus_var,10,unemployment,0.22985
+innovation,frbus_var,11,unemployment,0.215115
+innovation,frbus_var,12,unemployment,0.198173
+innovation,frbus_var,13,unemployment,0.179838
+innovation,frbus_var,14,unemployment,0.16077
+innovation,frbus_var,15,unemployment,0.141496
+innovation,frbus_var,16,unemployment,0.122431
+innovation,frbus_var,17,unemployment,0.103909
+innovation,frbus_var,18,unemployment,0.0862
+innovation,frbus_var,19,unemployment,0.069516
+innovation,frbus_var,20,unemployment,0.054026
+innovation,frbus_var,1,core_inflation,0.0
+innovation,frbus_var,2,core_inflation,-0.0102
+innovation,frbus_var,3,core_inflation,-0.020861
+innovation,frbus_var,4,core_inflation,-0.024326
+innovation,frbus_var,5,core_inflation,-0.0301
+innovation,frbus_var,6,core_inflation,-0.032542
+innovation,frbus_var,7,core_inflation,-0.03398
+innovation,frbus_var,8,core_inflation,-0.034231
+innovation,frbus_var,9,core_inflation,-0.034043
+innovation,frbus_var,10,core_inflation,-0.033441
+innovation,frbus_var,11,core_inflation,-0.032593
+innovation,frbus_var,12,core_inflation,-0.031593
+innovation,frbus_var,13,core_inflation,-0.030525
+innovation,frbus_var,14,core_inflation,-0.029447
+innovation,frbus_var,15,core_inflation,-0.028394
+innovation,frbus_var,16,core_inflation,-0.027391
+innovation,frbus_var,17,core_inflation,-0.026448
+innovation,frbus_var,18,core_inflation,-0.025567
+innovation,frbus_var,19,core_inflation,-0.024748
+innovation,frbus_var,20,core_inflation,-0.023984
+innovation,frbus_var,1,ten_year,0.33153
+innovation,frbus_var,2,ten_year,0.218564
+innovation,frbus_var,3,ten_year,0.324568
+innovation,frbus_var,4,ten_year,0.197801
+innovation,frbus_var,5,ten_year,0.185503
+innovation,frbus_var,6,ten_year,0.153787
+innovation,frbus_var,7,ten_year,0.127466
+innovation,frbus_var,8,ten_year,0.099851
+innovation,frbus_var,9,ten_year,0.075639
+innovation,frbus_var,10,ten_year,0.053732
+innovation,frbus_var,11,ten_year,0.034248
+innovation,frbus_var,12,ten_year,0.017288
+innovation,frbus_var,13,ten_year,0.002834
+innovation,frbus_var,14,ten_year,-0.009195
+innovation,frbus_var,15,ten_year,-0.01893
+innovation,frbus_var,16,ten_year,-0.026535
+innovation,frbus_var,17,ten_year,-0.032199
+innovation,frbus_var,18,ten_year,-0.036127
+innovation,frbus_var,19,ten_year,-0.038528
+innovation,frbus_var,20,ten_year,-0.039613
+innovation,frbus_mcapwp,1,funds_rate,0.999781
+innovation,frbus_mcapwp,2,funds_rate,0.837169
+innovation,frbus_mcapwp,3,funds_rate,0.691603
+innovation,frbus_mcapwp,4,funds_rate,0.560801
+innovation,frbus_mcapwp,5,funds_rate,0.448085
+innovation,frbus_mcapwp,6,funds_rate,0.352146
+innovation,frbus_mcapwp,7,funds_rate,0.271841
+innovation,frbus_mcapwp,8,funds_rate,0.205454
+innovation,frbus_mcapwp,9,funds_rate,0.151322
+innovation,frbus_mcapwp,10,funds_rate,0.107823
+innovation,frbus_mcapwp,11,funds_rate,0.073413
+innovation,frbus_mcapwp,12,funds_rate,0.046674
+innovation,frbus_mcapwp,13,funds_rate,0.026322
+innovation,frbus_mcapwp,14,funds_rate,0.011213
+innovation,frbus_mcapwp,15,funds_rate,0.000344
+innovation,frbus_mcapwp,16,funds_rate,-0.007152
+innovation,frbus_mcapwp,17,funds_rate,-0.012008
+innovation,frbus_mcapwp,18,funds_rate,-0.014842
+innovation,frbus_mcapwp,19,funds_rate,-0.016161
+innovation,frbus_mcapwp,20,funds_rate,-0.016376
+innovation,frbus_mcapwp,1,output,8.6e-05
+innovation,frbus_mcapwp,2,output,-0.080839
+innovation,frbus_mcapwp,3,output,-0.128354
+innovation,frbus_mcapwp,4,output,-0.174749
+innovation,frbus_mcapwp,5,output,-0.185449
+innovation,frbus_mcapwp,6,output,-0.188358
+innovation,frbus_mcapwp,7,output,-0.182915
+innovation,frbus_mcapwp,8,output,-0.173646
+innovation,frbus_mcapwp,9,output,-0.16157
+innovation,frbus_mcapwp,10,output,-0.147868
+innovation,frbus_mcapwp,11,output,-0.133515
+innovation,frbus_mcapwp,12,output,-0.119171
+innovation,frbus_mcapwp,13,output,-0.105352
+innovation,frbus_mcapwp,14,output,-0.092425
+innovation,frbus_mcapwp,15,output,-0.080616
+innovation,frbus_mcapwp,16,output,-0.07004
+innovation,frbus_mcapwp,17,output,-0.06073
+innovation,frbus_mcapwp,18,output,-0.052659
+innovation,frbus_mcapwp,19,output,-0.045755
+innovation,frbus_mcapwp,20,output,-0.039924
+innovation,frbus_mcapwp,1,unemployment,-2.8e-05
+innovation,frbus_mcapwp,2,unemployment,0.054685
+innovation,frbus_mcapwp,3,unemployment,0.089237
+innovation,frbus_mcapwp,4,unemployment,0.109716
+innovation,frbus_mcapwp,5,unemployment,0.113796
+innovation,frbus_mcapwp,6,unemployment,0.112772
+innovation,frbus_mcapwp,7,unemployment,0.106958
+innovation,frbus_mcapwp,8,unemployment,0.098889
+innovation,frbus_mcapwp,9,unemployment,0.089539
+innovation,frbus_mcapwp,10,unemployment,0.079691
+innovation,frbus_mcapwp,11,unemployment,0.069903
+innovation,frbus_mcapwp,12,unemployment,0.060497
+innovation,frbus_mcapwp,13,unemployment,0.051682
+innovation,frbus_mcapwp,14,unemployment,0.04358
+innovation,frbus_mcapwp,15,unemployment,0.036244
+innovation,frbus_mcapwp,16,unemployment,0.029681
+innovation,frbus_mcapwp,17,unemployment,0.023874
+innovation,frbus_mcapwp,18,unemployment,0.018789
+innovation,frbus_mcapwp,19,unemployment,0.014379
+innovation,frbus_mcapwp,20,unemployment,0.010593
+innovation,frbus_mcapwp,1,core_inflation,-0.00401
+innovation,frbus_mcapwp,2,core_inflation,-0.006783
+innovation,frbus_mcapwp,3,core_inflation,-0.00861
+innovation,frbus_mcapwp,4,core_inflation,-0.009736
+innovation,frbus_mcapwp,5,core_inflation,-0.010353
+innovation,frbus_mcapwp,6,core_inflation,-0.010604
+innovation,frbus_mcapwp,7,core_inflation,-0.010615
+innovation,frbus_mcapwp,8,core_inflation,-0.010476
+innovation,frbus_mcapwp,9,core_inflation,-0.010252
+innovation,frbus_mcapwp,10,core_inflation,-0.009985
+innovation,frbus_mcapwp,11,core_inflation,-0.009701
+innovation,frbus_mcapwp,12,core_inflation,-0.009413
+innovation,frbus_mcapwp,13,core_inflation,-0.00913
+innovation,frbus_mcapwp,14,core_inflation,-0.008854
+innovation,frbus_mcapwp,15,core_inflation,-0.008585
+innovation,frbus_mcapwp,16,core_inflation,-0.008322
+innovation,frbus_mcapwp,17,core_inflation,-0.008063
+innovation,frbus_mcapwp,18,core_inflation,-0.007807
+innovation,frbus_mcapwp,19,core_inflation,-0.007551
+innovation,frbus_mcapwp,20,core_inflation,-0.007296
+innovation,frbus_mcapwp,1,ten_year,0.154381
+innovation,frbus_mcapwp,2,ten_year,0.128168
+innovation,frbus_mcapwp,3,ten_year,0.104666
+innovation,frbus_mcapwp,4,ten_year,0.084085
+innovation,frbus_mcapwp,5,ten_year,0.0661
+innovation,frbus_mcapwp,6,ten_year,0.05089
+innovation,frbus_mcapwp,7,ten_year,0.038191
+innovation,frbus_mcapwp,8,ten_year,0.027762
+innovation,frbus_mcapwp,9,ten_year,0.019312
+innovation,frbus_mcapwp,10,ten_year,0.012571
+innovation,frbus_mcapwp,11,ten_year,0.007285
+innovation,frbus_mcapwp,12,ten_year,0.00322
+innovation,frbus_mcapwp,13,ten_year,0.000168
+innovation,frbus_mcapwp,14,ten_year,-0.002055
+innovation,frbus_mcapwp,15,ten_year,-0.003611
+innovation,frbus_mcapwp,16,ten_year,-0.004637
+innovation,frbus_mcapwp,17,ten_year,-0.005251
+innovation,frbus_mcapwp,18,ten_year,-0.005549
+innovation,frbus_mcapwp,19,ten_year,-0.005613
+innovation,frbus_mcapwp,20,ten_year,-0.005508
+peg,nk,1,funds_rate,1.0
+peg,nk,2,funds_rate,1.0
+peg,nk,3,funds_rate,1.0
+peg,nk,4,funds_rate,1.0
+peg,nk,5,funds_rate,1.0
+peg,nk,6,funds_rate,1.0
+peg,nk,7,funds_rate,1.0
+peg,nk,8,funds_rate,1.0
+peg,nk,9,funds_rate,0.0
+peg,nk,10,funds_rate,0.0
+peg,nk,11,funds_rate,0.0
+peg,nk,12,funds_rate,0.0
+peg,nk,13,funds_rate,0.0
+peg,nk,14,funds_rate,0.0
+peg,nk,15,funds_rate,0.0
+peg,nk,16,funds_rate,0.0
+peg,nk,17,funds_rate,0.0
+peg,nk,18,funds_rate,0.0
+peg,nk,19,funds_rate,0.0
+peg,nk,20,funds_rate,0.0
+peg,nk,1,output,-4.775304
+peg,nk,2,output,-3.474524
+peg,nk,3,output,-2.514092
+peg,nk,4,output,-1.800433
+peg,nk,5,output,-1.263953
+peg,nk,6,output,-0.85225
+peg,nk,7,output,-0.525
+peg,nk,8,output,-0.25
+peg,nk,9,output,0.0
+peg,nk,10,output,0.0
+peg,nk,11,output,0.0
+peg,nk,12,output,0.0
+peg,nk,13,output,0.0
+peg,nk,14,output,0.0
+peg,nk,15,output,0.0
+peg,nk,16,output,0.0
+peg,nk,17,output,0.0
+peg,nk,18,output,0.0
+peg,nk,19,output,0.0
+peg,nk,20,output,0.0
+peg,nk,1,core_inflation,-6.071211
+peg,nk,2,core_inflation,-4.20312
+peg,nk,3,core_inflation,-2.841728
+peg,nk,4,core_inflation,-1.854637
+peg,nk,5,core_inflation,-1.145923
+peg,nk,6,core_inflation,-0.64681
+peg,nk,7,core_inflation,-0.309
+peg,nk,8,core_inflation,-0.1
+peg,nk,9,core_inflation,0.0
+peg,nk,10,core_inflation,0.0
+peg,nk,11,core_inflation,0.0
+peg,nk,12,core_inflation,0.0
+peg,nk,13,core_inflation,0.0
+peg,nk,14,core_inflation,0.0
+peg,nk,15,core_inflation,0.0
+peg,nk,16,core_inflation,0.0
+peg,nk,17,core_inflation,0.0
+peg,nk,18,core_inflation,0.0
+peg,nk,19,core_inflation,0.0
+peg,nk,20,core_inflation,0.0
+innovation,nk,1,funds_rate,0.606061
+innovation,nk,2,funds_rate,0.0
+innovation,nk,3,funds_rate,0.0
+innovation,nk,4,funds_rate,0.0
+innovation,nk,5,funds_rate,0.0
+innovation,nk,6,funds_rate,0.0
+innovation,nk,7,funds_rate,0.0
+innovation,nk,8,funds_rate,0.0
+innovation,nk,9,funds_rate,0.0
+innovation,nk,10,funds_rate,0.0
+innovation,nk,11,funds_rate,0.0
+innovation,nk,12,funds_rate,0.0
+innovation,nk,13,funds_rate,0.0
+innovation,nk,14,funds_rate,0.0
+innovation,nk,15,funds_rate,0.0
+innovation,nk,16,funds_rate,0.0
+innovation,nk,17,funds_rate,0.0
+innovation,nk,18,funds_rate,0.0
+innovation,nk,19,funds_rate,0.0
+innovation,nk,20,funds_rate,0.0
+innovation,nk,1,output,-0.151515
+innovation,nk,2,output,0.0
+innovation,nk,3,output,0.0
+innovation,nk,4,output,0.0
+innovation,nk,5,output,0.0
+innovation,nk,6,output,0.0
+innovation,nk,7,output,0.0
+innovation,nk,8,output,0.0
+innovation,nk,9,output,0.0
+innovation,nk,10,output,0.0
+innovation,nk,11,output,0.0
+innovation,nk,12,output,0.0
+innovation,nk,13,output,0.0
+innovation,nk,14,output,0.0
+innovation,nk,15,output,0.0
+innovation,nk,16,output,0.0
+innovation,nk,17,output,0.0
+innovation,nk,18,output,0.0
+innovation,nk,19,output,0.0
+innovation,nk,20,output,0.0
+innovation,nk,1,core_inflation,-0.060606
+innovation,nk,2,core_inflation,0.0
+innovation,nk,3,core_inflation,0.0
+innovation,nk,4,core_inflation,0.0
+innovation,nk,5,core_inflation,0.0
+innovation,nk,6,core_inflation,0.0
+innovation,nk,7,core_inflation,0.0
+innovation,nk,8,core_inflation,0.0
+innovation,nk,9,core_inflation,0.0
+innovation,nk,10,core_inflation,0.0
+innovation,nk,11,core_inflation,0.0
+innovation,nk,12,core_inflation,0.0
+innovation,nk,13,core_inflation,0.0
+innovation,nk,14,core_inflation,0.0
+innovation,nk,15,core_inflation,0.0
+innovation,nk,16,core_inflation,0.0
+innovation,nk,17,core_inflation,0.0
+innovation,nk,18,core_inflation,0.0
+innovation,nk,19,core_inflation,0.0
+innovation,nk,20,core_inflation,0.0
+peg,var,1,funds_rate,1.0
+peg,var,2,funds_rate,1.0
+peg,var,3,funds_rate,1.0
+peg,var,4,funds_rate,1.0
+peg,var,5,funds_rate,1.0
+peg,var,6,funds_rate,1.0
+peg,var,7,funds_rate,1.0
+peg,var,8,funds_rate,1.0
+peg,var,9,funds_rate,0.722267
+peg,var,10,funds_rate,0.493324
+peg,var,11,funds_rate,0.390582
+peg,var,12,funds_rate,0.323571
+peg,var,13,funds_rate,0.216867
+peg,var,14,funds_rate,0.120758
+peg,var,15,funds_rate,0.087885
+peg,var,16,funds_rate,0.081308
+peg,var,17,funds_rate,0.070663
+peg,var,18,funds_rate,0.06178
+peg,var,19,funds_rate,0.069531
+peg,var,20,funds_rate,0.084376
+peg,var,1,output,0.0
+peg,var,2,output,-0.017618
+peg,var,3,output,-0.331132
+peg,var,4,output,-0.407906
+peg,var,5,output,-0.642937
+peg,var,6,output,-0.805938
+peg,var,7,output,-0.973004
+peg,var,8,output,-1.0679
+peg,var,9,output,-1.149741
+peg,var,10,output,-1.211926
+peg,var,11,output,-1.179955
+peg,var,12,output,-1.13308
+peg,var,13,output,-1.059726
+peg,var,14,output,-0.967444
+peg,var,15,output,-0.850663
+peg,var,16,output,-0.740587
+peg,var,17,output,-0.647747
+peg,var,18,output,-0.565548
+peg,var,19,output,-0.493768
+peg,var,20,output,-0.437474
+peg,var,1,unemployment,0.0
+peg,var,2,unemployment,-0.023573
+peg,var,3,unemployment,0.027263
+peg,var,4,unemployment,0.074207
+peg,var,5,unemployment,0.144937
+peg,var,6,unemployment,0.227669
+peg,var,7,unemployment,0.304669
+peg,var,8,unemployment,0.364496
+peg,var,9,unemployment,0.410339
+peg,var,10,unemployment,0.449445
+peg,var,11,unemployment,0.463618
+peg,var,12,unemployment,0.458858
+peg,var,13,unemployment,0.439809
+peg,var,14,unemployment,0.407355
+peg,var,15,unemployment,0.363332
+peg,var,16,unemployment,0.313976
+peg,var,17,unemployment,0.265529
+peg,var,18,unemployment,0.220693
+peg,var,19,unemployment,0.181178
+peg,var,20,unemployment,0.148099
+peg,var,1,core_inflation,0.0
+peg,var,2,core_inflation,-0.065657
+peg,var,3,core_inflation,0.030158
+peg,var,4,core_inflation,0.085314
+peg,var,5,core_inflation,0.091742
+peg,var,6,core_inflation,0.166855
+peg,var,7,core_inflation,0.073602
+peg,var,8,core_inflation,0.053767
+peg,var,9,core_inflation,0.004045
+peg,var,10,core_inflation,-0.005713
+peg,var,11,core_inflation,-0.053114
+peg,var,12,core_inflation,-0.100794
+peg,var,13,core_inflation,-0.135668
+peg,var,14,core_inflation,-0.172541
+peg,var,15,core_inflation,-0.177876
+peg,var,16,core_inflation,-0.172558
+peg,var,17,core_inflation,-0.154819
+peg,var,18,core_inflation,-0.131322
+peg,var,19,core_inflation,-0.098539
+peg,var,20,core_inflation,-0.063472
+peg,var,1,ten_year,0.220782
+peg,var,2,ten_year,0.284989
+peg,var,3,ten_year,0.29093
+peg,var,4,ten_year,0.38026
+peg,var,5,ten_year,0.480149
+peg,var,6,ten_year,0.539479
+peg,var,7,ten_year,0.582912
+peg,var,8,ten_year,0.615898
+peg,var,9,ten_year,0.580184
+peg,var,10,ten_year,0.533683
+peg,var,11,ten_year,0.520508
+peg,var,12,ten_year,0.499498
+peg,var,13,ten_year,0.446646
+peg,var,14,ten_year,0.386972
+peg,var,15,ten_year,0.341237
+peg,var,16,ten_year,0.299461
+peg,var,17,ten_year,0.253653
+peg,var,18,ten_year,0.211527
+peg,var,19,ten_year,0.179292
+peg,var,20,ten_year,0.153841
+innovation,var,1,funds_rate,1.0
+innovation,var,2,funds_rate,0.882636
+innovation,var,3,funds_rate,0.415816
+innovation,var,4,funds_rate,0.296525
+innovation,var,5,funds_rate,0.429417
+innovation,var,6,funds_rate,0.400076
+innovation,var,7,funds_rate,0.170106
+innovation,var,8,funds_rate,0.072346
+innovation,var,9,funds_rate,0.089508
+innovation,var,10,funds_rate,0.085877
+innovation,var,11,funds_rate,0.026138
+innovation,var,12,funds_rate,-0.003114
+innovation,var,13,funds_rate,0.011927
+innovation,var,14,funds_rate,0.023542
+innovation,var,15,funds_rate,0.016827
+innovation,var,16,funds_rate,0.014239
+innovation,var,17,funds_rate,0.025864
+innovation,var,18,funds_rate,0.036988
+innovation,var,19,funds_rate,0.040088
+innovation,var,20,funds_rate,0.041192
+innovation,var,1,output,0.0
+innovation,var,2,output,-0.017618
+innovation,var,3,output,-0.329064
+innovation,var,4,output,-0.360819
+innovation,var,5,output,-0.438383
+innovation,var,6,output,-0.502901
+innovation,var,7,output,-0.573109
+innovation,var,8,output,-0.54122
+innovation,var,9,output,-0.469649
+innovation,var,10,output,-0.429656
+innovation,var,11,output,-0.392575
+innovation,var,12,output,-0.338966
+innovation,var,13,output,-0.278858
+innovation,var,14,output,-0.23873
+innovation,var,15,output,-0.208645
+innovation,var,16,output,-0.178542
+innovation,var,17,output,-0.151674
+innovation,var,18,output,-0.13531
+innovation,var,19,output,-0.127295
+innovation,var,20,output,-0.122027
+innovation,var,1,unemployment,0.0
+innovation,var,2,unemployment,-0.023573
+innovation,var,3,unemployment,0.03003
+innovation,var,4,unemployment,0.082011
+innovation,var,5,unemployment,0.126313
+innovation,var,6,unemployment,0.169633
+innovation,var,7,unemployment,0.205752
+innovation,var,8,unemployment,0.219651
+innovation,var,9,unemployment,0.211294
+innovation,var,10,unemployment,0.194109
+innovation,var,11,unemployment,0.172553
+innovation,var,12,unemployment,0.148473
+innovation,var,13,unemployment,0.124071
+innovation,var,14,unemployment,0.102059
+innovation,var,15,unemployment,0.083
+innovation,var,16,unemployment,0.066374
+innovation,var,17,unemployment,0.052351
+innovation,var,18,unemployment,0.041324
+innovation,var,19,unemployment,0.033315
+innovation,var,20,unemployment,0.027859
+innovation,var,1,core_inflation,0.0
+innovation,var,2,core_inflation,-0.065657
+innovation,var,3,core_inflation,0.037864
+innovation,var,4,core_inflation,0.112424
+innovation,var,5,core_inflation,0.075483
+innovation,var,6,core_inflation,0.103938
+innovation,var,7,core_inflation,0.006949
+innovation,var,8,core_inflation,-0.018154
+innovation,var,9,core_inflation,-0.047356
+innovation,var,10,core_inflation,-0.062515
+innovation,var,11,core_inflation,-0.089058
+innovation,var,12,core_inflation,-0.096306
+innovation,var,13,core_inflation,-0.085064
+innovation,var,14,core_inflation,-0.074873
+innovation,var,15,core_inflation,-0.06423
+innovation,var,16,core_inflation,-0.050029
+innovation,var,17,core_inflation,-0.03027
+innovation,var,18,core_inflation,-0.013285
+innovation,var,19,core_inflation,-2.6e-05
+innovation,var,20,core_inflation,0.011163
+innovation,var,1,ten_year,0.220782
+innovation,var,2,ten_year,0.259077
+innovation,var,3,ten_year,0.154417
+innovation,var,4,ten_year,0.18674
+innovation,var,5,ten_year,0.295052
+innovation,var,6,ten_year,0.302303
+innovation,var,7,ten_year,0.229619
+innovation,var,8,ten_year,0.193243
+innovation,var,9,ten_year,0.194422
+innovation,var,10,ten_year,0.176845
+innovation,var,11,ten_year,0.143255
+innovation,var,12,ten_year,0.124422
+innovation,var,13,ten_year,0.119562
+innovation,var,14,ten_year,0.107606
+innovation,var,15,ten_year,0.086495
+innovation,var,16,ten_year,0.067742
+innovation,var,17,ten_year,0.055155
+innovation,var,18,ten_year,0.044541
+innovation,var,19,ten_year,0.035077
+innovation,var,20,ten_year,0.029896
+`;
+const $=s=>document.getElementById(s),D={};
+for(const line of source.trim().split('\n').slice(1)){
+ const [e,m,q,v,val]=line.split(',');D[e]??={};D[e][m]??={};D[e][m][v]??=[];D[e][m][v][+q-1]=+val;
+}
+const M={frbus_var:['FRB/US · VAR','var(--m1)',''],frbus_mcap:['FRB/US · MCAP','var(--m2)','8 4'],frbus_mcapwp:['FRB/US · MCAP + WP','var(--m3)','3 3'],frbus_mce:['FRB/US · Full MCE','var(--m4)',''],var:['Recursive VAR','var(--m5)','10 3 2 3'],nk:['New Keynesian','var(--m6)','']};
+let exp='peg',v='output',q=1,sel=new Set(['frbus_var','frbus_mce','var','nk']),bounds={};
+const eligible=()=>Object.keys(M).filter(m=>D[exp][m]?.[v]);
+const fmt=x=>Math.abs(x)<.0005?'0.000':x.toFixed(3).replace('-','−');
+const fmt2=x=>Math.abs(x)<.005?'0.00':x.toFixed(2).replace('-','−');
+const qpoint=(a,f)=>fmt2(f(...a))+' · '+(a.indexOf(f(...a))+1);
+const banner={peg:'The rate stays 100 basis points above baseline in Q1–Q8. The models follow their own rules afterward. Choose a quarter to compare the paths.',innovation:'Each model receives one shock. The recursive VAR targets a 100 bp move on impact. FRB/US and the New Keynesian model receive a 100 bp disturbance to their policy rules.'};
+function render(){
+ const can=eligible();if(!can.some(m=>sel.has(m)))sel=new Set(can);
+ $('peg').setAttribute('aria-pressed',exp==='peg');$('innovation').setAttribute('aria-pressed',exp==='innovation');
+ $('desc').textContent=banner[exp];$('heading').textContent=$('measure').selectedOptions[0].text;
+ $('unit').textContent=(v==='output'?'Percent':(v==='core_inflation'?'Annualized percentage points':'Percentage points'))+' from baseline';
+ $('rows').innerHTML=can.map(m=>{let a=D[exp][m][v],[name,col,dash]=M[m];return '<tr class="'+(sel.has(m)?'':'off')+'"><td><label><input type="checkbox" data-m="'+m+'" '+(sel.has(m)?'checked':'')+'><svg width="25" height="8" aria-hidden="true"><path d="M0,4H25" style="stroke:'+col+'" stroke-width="2.7" stroke-dasharray="'+(dash||'none')+'"/></svg>'+name+'</label></td><td id="val'+m+'"></td><td>'+qpoint(a,Math.min)+'</td><td>'+qpoint(a,Math.max)+'</td></tr>'}).join('');
+ const n=can.filter(m=>sel.has(m)).length;
+ $('sample').textContent=n+' of '+can.length+' available lines shown · Scale follows selection';
+ document.querySelectorAll('input[data-m]').forEach(t=>{if(t.checked&&n===1)t.disabled=true;t.onchange=()=>{let m=t.dataset.m;if(t.checked)sel.add(m);else sel.delete(m);render();document.querySelector('[data-m="'+m+'"]').focus({preventScroll:true})}});
+ const tip=exp==='innovation'?'Check the first quarter of the funds rate. A disturbance to the policy rule and the rate change observed in markets can differ.':({output:'Look at Q9, just after the peg ends. Which model has already returned to baseline while others are still approaching their troughs?',funds_rate:'The paths agree through Q8. To see where their policy rules take them next, move the slider to Q9.',core_inflation:'Hide the New Keynesian line to see the smaller movements. Why might a recursive VAR report rising prices early in a tightening?',ten_year:'The expected short-rate path beyond Q8 and the term premium both matter for a long yield. The small model has no long yield.',unemployment:'Compare the timing of peak unemployment with the output trough. The small model has no separate unemployment series.'})[v];
+ $('note').innerHTML='<div class="meta">What to look for</div><p>'+tip+'</p>';draw()
+}
+function draw(){
+ const svg=$('chart'),w=Math.max(245,Math.floor(svg.getBoundingClientRect().width)),h=w<500?262:304,l=49,r=w-14,t=17,b=h-29;
+ const ids=eligible().filter(m=>sel.has(m)),vals=ids.flatMap(m=>D[exp][m][v]);let lo=Math.min(0,...vals),hi=Math.max(0,...vals);
+ const raw=(hi-lo)/5||.01,base=10**Math.floor(Math.log10(raw)),step=[1,1.5,2,2.5,3,4,5,6,8,10].find(n=>n*base>=raw)*base;
+ lo=Math.floor(lo/step)*step;hi=Math.ceil(hi/step)*step;if(hi===lo)hi+=step;
+ const x=i=>l+(i-1)*(r-l)/19,y=a=>b-(a-lo)*(b-t)/(hi-lo);bounds={l,r,w};
+ let g='';const line=(x1,y1,x2,y2,col,d='none')=>'<path d="M'+x1+','+y1+'L'+x2+','+y2+'" style="stroke:'+col+'" stroke-dasharray="'+d+'" fill="none"/>';
+ const txt=(a,b,s,anc='middle')=>'<text x="'+a+'" y="'+b+'" text-anchor="'+anc+'" style="fill:var(--muted)">'+s+'</text>';
+ if(exp==='peg')g+='<rect x="'+x(1)+'" y="'+(t-4)+'" width="'+(x(8.5)-l)+'" height="'+(b-t+4)+'" style="fill:var(--link);opacity:.08"/>';
+ for(let j=0;j<=Math.round((hi-lo)/step);j++){let z=lo+j*step;g+=line(l,y(z),r,y(z),Math.abs(z)<1e-6?'var(--muted)':'var(--rule)');g+=txt(l-8,y(z)+4,Number(z.toFixed(3)).toString().replace('-','−'),'end')}
+ for(const j of w<440?[1,4,8,12,16,20]:[1,2,4,6,8,10,12,14,16,18,20])g+=txt(x(j),b+21,(j===1?'Q':'')+j);
+ if(exp==='peg')g+=line(x(8.5),t,x(8.5),b,'var(--muted)','3 3');
+ for(const m of ids){let a=D[exp][m][v];g+='<polyline points="'+a.map((z,i)=>x(i+1)+','+y(z)).join(' ')+'" fill="none" style="stroke:'+M[m][1]+'" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="'+(M[m][2]||'none')+'"/>'}
+ g+=line(x(q),t-8,x(q),b+3,'var(--ink)','2 2');
+ for(const m of ids)g+='<circle cx="'+x(q)+'" cy="'+y(D[exp][m][v][q-1])+'" r="4.2" style="fill:'+M[m][1]+';stroke:var(--paper)" stroke-width="1.1"/>';
+ svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.style.height=h+'px';svg.innerHTML=g;
+ $('q').value=q;$('qnum').value=q;$('now').textContent='Q'+q;for(const m of eligible())$('val'+m).textContent=fmt(D[exp][m][v][q-1]);
+}
+for(const e of ['peg','innovation'])$(e).onclick=()=>{exp=e;sel=new Set(['frbus_var',e==='peg'?'frbus_mce':'frbus_mcapwp','var','nk']);q=1;render()};
+$('measure').onchange=e=>{v=e.target.value;render()};$('q').oninput=e=>{q=+e.target.value;draw()};
+$('all').onclick=()=>{sel=new Set(Object.keys(M));render()};$('focus').onclick=()=>{sel=new Set(eligible().filter(m=>m.startsWith('frbus')));render()};
+$('reset').onclick=()=>{v='output';$('measure').value=v;$('peg').click()};
+$('chart').onpointerdown=e=>{let box=$('chart').getBoundingClientRect(),{l,r,w}=bounds;q=Math.max(1,Math.min(20,Math.round(1+19*((e.clientX-box.left)*w/box.width-l)/(r-l))));draw()};
+$('download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([source],{type:'text/csv'}));a.download='policy_shock_irfs.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000)};
+window.addEventListener('resize',draw);render();
+</script>
+</main>
+<footer>
+  <p><a href="mailto:laurence@lwilsesamson.com">laurence@lwilsesamson.com</a>&nbsp;·
+  <a href="https://scholar.google.com/citations?user=2VYSo5EAAAAJ">Google Scholar</a>&nbsp;·
+  <a href="https://github.com/laurencehw">GitHub</a>&nbsp;·
+  <a href="https://www.linkedin.com/in/laurence-w-764b562/">LinkedIn</a></p>
+</footer>
+</body>
+</html>
