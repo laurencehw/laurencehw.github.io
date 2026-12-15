@@ -1,0 +1,125 @@
+<style>
+.tu { --warn: #b4532a; }
+@media (prefers-color-scheme: dark) { .tu { --warn: #e07a52; } }
+.tu .row { display: flex; flex-wrap: wrap; gap: 0.5rem 1.1rem; align-items: center; font-family: var(--sans); font-size: 0.84rem; margin: 0 0 0.9rem; }
+.tu .row label { display: inline-flex; gap: 0.4rem; align-items: center; }
+.tu .lab { color: var(--muted); }
+.tu select, .tu textarea { font: inherit; color: var(--ink); background: transparent; border: 1px solid var(--rule); border-radius: 3px; padding: 0.3rem 0.4rem; }
+.tu select { max-width: 22rem; }
+.tu textarea { width: 100%; box-sizing: border-box; min-height: 4.6rem; resize: vertical; font-family: var(--sans); font-size: 0.92rem; }
+.tu button { font-family: var(--sans); font-size: 0.84rem; color: var(--link); background: transparent; border: 1px solid var(--rule); border-radius: 3px; padding: 0.3rem 0.8rem; cursor: pointer; }
+.tu button:hover { border-color: var(--link-ul); }
+.tu button:disabled { color: var(--muted); cursor: default; }
+.tu select:focus-visible, .tu textarea:focus-visible, .tu button:focus-visible { outline: 2px solid var(--link); outline-offset: 1px; }
+.tu .log { margin: 0 0 1rem; }
+.tu .msg { margin: 0 0 1rem; }
+.tu .msg .who { font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.03em; color: var(--muted); margin-bottom: 0.15rem; }
+.tu .msg.you .body { border-left: 2px solid var(--rule); padding-left: 0.8rem; }
+.tu .msg .body p { margin: 0 0 0.6rem; }
+.tu .src { font-family: var(--sans); font-size: 0.78rem; color: var(--muted); margin: 0.2rem 0 0; padding: 0; list-style: none; }
+.tu .src li { margin: 0 0 0.15rem; }
+.tu .err { font-family: var(--sans); font-size: 0.85rem; color: var(--warn); }
+.tu .hint { font-family: var(--sans); font-size: 0.8rem; color: var(--muted); }
+.tu sup a { text-decoration: none; }
+</style>
+<div class="tu">
+<h1>Reading tutor</h1>
+<p class="lede">A study partner for the textbooks that answers questions with questions. Tell it what you are reading and what confuses you; it will point you to the section of the book that helps, and ask you to work the next step out yourself.</p>
+<p class="small">An experiment, running first on <a href="https://laurence-wilse-samson.gitbook.io/textbooks/public-economcis">Public Economics</a>. It searches the book for the passages that bear on your question and replies from them, citing each one with a numbered link. It runs on a small, fast AI model (Claude Haiku), so it will sometimes be wrong: check what it says against the linked section. It will not do graded work for you. Your questions are not stored by this site; they are sent to Anthropic, the model's maker, to produce each reply.</p>
+
+<div id="tu-off" class="err" hidden>The tutor isn't switched on yet. The book is always there in the meantime.</div>
+
+<div id="tu-app" hidden>
+<div class="row">
+  <label><span class="lab">Book</span><select id="tu-book"></select></label>
+  <label><span class="lab">Chapter</span><select id="tu-chapter"><option value="">Whole book</option></select></label>
+  <button type="button" id="tu-new">New conversation</button>
+</div>
+<div class="log" id="tu-log" aria-live="polite"></div>
+<form id="tu-form">
+  <textarea id="tu-input" maxlength="1200" placeholder="For example: I don't see why a Pigouvian tax should equal marginal damage at the optimum, not at today's output." aria-label="Your question"></textarea>
+  <div class="row" style="margin-top:0.4rem"><button type="submit" id="tu-send">Ask</button><span class="hint" id="tu-status"></span></div>
+</form>
+<p class="err" id="tu-err" role="alert" hidden></p>
+</div>
+
+<h2>How it works</h2>
+<p>Each question goes to a small server that searches the chapters for the five passages that best match it, then asks the model to tutor from those passages: to ask what you think before it explains, to give one step at a time, to cite the passage it relies on, and to say so when it goes beyond the book. If you paste an exercise or an exam-style question, it will help you set the problem up and check your attempt, but it will not write the answer. It sees the last few turns of your conversation and nothing else about you.</p>
+<p>There is a daily limit on questions for each visitor and an overall budget, so the tutor may say it has stopped for the day. It resets at midnight UTC.</p>
+</div>
+<script>
+(() => {
+  // Set to the deployed function, e.g. "https://textbook-tutor.vercel.app/api/chat".
+  const API = "";
+  const $ = (id) => document.getElementById(id);
+  if (!API) { $("tu-off").hidden = false; return; }
+
+  const params = new URLSearchParams(location.search);
+  let books = [], history = [];
+
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  function render(text, sources) {
+    const byN = new Map((sources || []).map((s) => [s.n, s]));
+    return esc(text).split(/\n{2,}/).map((para) => "<p>" + para.replace(/\n/g, "<br>")
+      .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+      .replace(/\[(\d+)\]/g, (m, n) => { const s = byN.get(+n); return s ? `<sup><a href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(s.chapter + " › " + s.section)}">[${n}]</a></sup>` : m; })
+      + "</p>").join("");
+  }
+  function add(who, html, sources) {
+    const d = document.createElement("div");
+    d.className = "msg " + (who === "You" ? "you" : "tutor");
+    d.innerHTML = `<div class="who">${who}</div><div class="body">${html}</div>`;
+    if (sources && sources.length) {
+      const cited = new Set([...html.matchAll(/>\[(\d+)\]</g)].map((m) => +m[1]));
+      const list = sources.filter((s) => cited.has(s.n));
+      if (list.length) d.insertAdjacentHTML("beforeend", "<ul class=\"src\">" + list.map((s) =>
+        `<li>[${s.n}] <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.chapter.replace(/^Chapter (\d+):.*/, "Ch. $1"))} › ${esc(s.section)}</a></li>`).join("") + "</ul>");
+    }
+    $("tu-log").appendChild(d);
+    d.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
+  function fillChapters() {
+    const b = books.find((x) => x.id === $("tu-book").value);
+    $("tu-chapter").innerHTML = '<option value="">Whole book</option>' +
+      (b ? b.chapters.map((c) => `<option value="${esc(c.id)}">${esc(c.title)}</option>`).join("") : "");
+    if (params.get("chapter")) $("tu-chapter").value = params.get("chapter");
+  }
+  function reset() { history = []; $("tu-log").innerHTML = ""; $("tu-err").hidden = true; }
+
+  fetch(API).then((r) => r.json()).then((d) => {
+    if (!d.enabled) { $("tu-off").hidden = false; return; }
+    books = d.books;
+    $("tu-book").innerHTML = books.map((b) => `<option value="${esc(b.id)}">${esc(b.title)}</option>`).join("");
+    if (params.get("book")) $("tu-book").value = params.get("book");
+    fillChapters();
+    $("tu-app").hidden = false;
+  }).catch(() => { $("tu-off").textContent = "The tutor can't be reached right now. The book is always there in the meantime."; $("tu-off").hidden = false; });
+
+  $("tu-book").addEventListener("change", () => { fillChapters(); reset(); });
+  $("tu-new").addEventListener("click", reset);
+  $("tu-input").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) $("tu-form").requestSubmit(); });
+  $("tu-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const message = $("tu-input").value.trim();
+    if (!message) return;
+    $("tu-err").hidden = true;
+    add("You", render(message));
+    $("tu-input").value = "";
+    $("tu-send").disabled = true;
+    $("tu-status").textContent = "Reading the book…";
+    try {
+      const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ book: $("tu-book").value, chapter: $("tu-chapter").value || null, message, history }) });
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.error || "Something went wrong.");
+      add("Tutor", render(d.reply, d.sources), d.sources);
+      history.push({ role: "user", content: message }, { role: "assistant", content: d.reply });
+    } catch (err) {
+      $("tu-err").textContent = err.message; $("tu-err").hidden = false;
+      $("tu-input").value = message;
+    } finally {
+      $("tu-send").disabled = false; $("tu-status").textContent = "";
+    }
+  });
+})();
+</script>

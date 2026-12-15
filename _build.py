@@ -22,6 +22,7 @@ PAGES = {
     "tools/index-fund": ("Who sells to the index fund? — Laurence Wilse-Samson", "A ten-minute class exercise from Chapter 20 of Financial Economics: when index funds must buy shares the company does not issue, how far the price rises depends on how readily other investors sell.", "O"),
     "tools/policy-lab": ("What does a 100 bp tightening mean? — Laurence Wilse-Samson", "A ten-minute class exercise from Chapter 16 of Institutionalist Macro: one funds-rate path, held 100 basis points above baseline for eight quarters, run through FRB/US, a recursive VAR and the three-equation New Keynesian model, with worked answers.", "O"),
     "tools/statecraft-lab": ("Statecraft Lab — Laurence Wilse-Samson", "An in-browser teaching tool on economic sanctions: what a denial costs its target today, how fast the pressure wears off as the target adapts, and fifteen coded cases from Jefferson's embargo to the chip controls. Companion to Economic Coercion.", "O"),
+    "tools/tutor": ("Reading tutor — Laurence Wilse-Samson", "An experimental Socratic study partner for the textbooks: it answers questions with questions, cites the section of the book it draws on, and will not do graded work. Piloting on Public Economics.", "O"),
     "cv": ("CV — Laurence Wilse-Samson", "Curriculum vitae.", "C"),
     # GitHub Pages serves /404.html for any missing path.
     "404": ("Page not found — Laurence Wilse-Samson", "Page not found.", None),
