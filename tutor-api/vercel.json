@@ -1,0 +1,6 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/chat.mjs": { "maxDuration": 40, "memory": 512, "includeFiles": "index/**" }
+  }
+}
