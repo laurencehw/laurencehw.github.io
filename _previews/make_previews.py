@@ -241,21 +241,23 @@ def page_text():
               f"{aca['model'] / aca['published'] * 100:.0f}%. Universal 10% tariff: {money(tar['model'])} raised against "
               f"{money(tar['published'])} from the {tar['published_source']}, {tar['model'] / tar['published'] * 100:.0f}%.")
     n = fi["counts"]
-    def where(c):
-        same = c["model_window"] == c["published_window"]
-        return "on the same ten years" if same else "whose window starts a year earlier"
-    def lands(c):
+    name = {"aca-ptc-extend-enhanced": "extending the ACA premium credits",
+            "tariff-universal-10pct": "a universal 10% tariff"}
+    def compared(c):
         pct = c["model"] / c["published"] * 100
-        return f"{abs(round(pct - 100))}% {'high' if pct >= 100 else 'low'}"
-    fi_cap = (f"As of {day(fi['as_of'])}: ten-year scores as a share of the published estimate (dashed line). "
-              f"The credits land {lands(aca)} against {aca['published_source']}, {where(aca)}; the tariff lands "
-              f"{lands(tar)} against the {tar['published_source']}, {where(tar)}"
-              + (" and which also taxes goods from Canada and Mexico that qualify under USMCA. The calculator exempts "
-                 "them; that difference explains about two fifths "
-                 "of the gap" if tar["id"] == "tariff-universal-10pct" else "")
-              + ". No constant is fitted to either "
-              f"published figure. The calculator is checked against {n['pre_registered']} pre-registered benchmark "
-              f"cases and {n['sealed']} sealed checks, and accuracy varies by policy type.")
+        what = "cost" if c["published"] > 0 else "revenue"
+        who = c["published_source"].split(",")[0]
+        who = "the " + who if who.startswith("Tax Foundation") else who
+        line = (f"For {name.get(c['id'], c['label'])}, the calculator's {what} is {abs(round(pct - 100))}% "
+                f"{'higher' if pct >= 100 else 'lower'} than {who}'s")
+        if c["model_window"] == c["published_window"]:
+            return line + ", over the same ten years."
+        return line + f". {who[0].upper() + who[1:]}'s ten years start a year earlier."
+    fi_cap = (f"As of {day(fi['as_of'])}. Each bar shows the calculator's ten-year score as a share of the published "
+              f"estimate, so a bar that reaches the dashed line matches it exactly. {compared(aca)} {compared(tar)}"
+              + (" About two fifths of that gap comes from goods from Canada and Mexico that qualify under USMCA: "
+                 "the Tax Foundation taxes them and the calculator does not." if tar["id"] == "tariff-universal-10pct" else "")
+              + " Neither published figure was used to tune the model, and accuracy varies by type of policy.")
     fi_sum = (f"{words(n['proposals']).capitalize()} proposals scored from IRS and FRED data, static, behavioral and "
               f"dynamic, with who pays. Every score says whether it was fitted to a published estimate or compared with "
               f"one it never saw; the <a href=\"https://fiscal.lwilsesamson.com/audit\">audit page</a> sets "
