@@ -147,8 +147,8 @@ def fiscal():
     """Each proposal's ten-year score as a share of its published estimate."""
     d = DATA["fiscal"]
     narrow = W < 500
-    short = {"aca-ptc-extend-enhanced": "ACA credits", "tariff-universal-10pct": "10% tariff"}
-    mid = {"aca-ptc-extend-enhanced": "ACA premium credits", "tariff-universal-10pct": "Universal 10% tariff"}
+    short = {"ctc-expansion-2021": "Child credit", "tariff-universal-10pct": "10% tariff"}
+    mid = {"ctc-expansion-2021": "2021 child credit", "tariff-universal-10pct": "Universal 10% tariff"}
     left, right = (82, 104) if narrow else (150, 190)
     top, rh, gap, top_pad = 22, 20, 14, 8
     vmax = 120
@@ -234,15 +234,24 @@ def page_text():
     sa_cap = (f"As of {day(sa['as_of'])}: status of {total} reform ideas in {NUM.get(len(sa['packages']), len(sa['packages']))} packages. "
               "“Moving” counts ideas implemented or partly implemented.")
 
-    aca, tar = fi["cases"]
-    sc = fi["scorecard"]
-    fi_alt = (f"Ten-year scores as a share of the published estimate. Extending the enhanced ACA premium credits: "
-              f"{money(aca['model'])} cost against {money(aca['published'])} from {aca['published_source']}, "
-              f"{aca['model'] / aca['published'] * 100:.0f}%. Universal 10% tariff: {money(tar['model'])} raised against "
+    ctc, tar = fi["cases"]
+    fi_alt = (f"Ten-year scores as a share of the published estimate. Restoring the 2021 child credit: "
+              f"{money(ctc['model'])} cost against {money(ctc['published'])} from the {ctc['published_source']}, "
+              f"{ctc['model'] / ctc['published'] * 100:.0f}%. Universal 10% tariff: {money(tar['model'])} raised against "
               f"{money(tar['published'])} from the {tar['published_source']}, {tar['model'] / tar['published'] * 100:.0f}%.")
     n = fi["counts"]
-    name = {"aca-ptc-extend-enhanced": "extending the ACA premium credits",
+    name = {"ctc-expansion-2021": "restoring the 2021 child credit",
             "tariff-universal-10pct": "a universal 10% tariff"}
+    # What a reader needs to know about each comparison beyond its size.
+    aside = {"ctc-expansion-2021": " Both leave out 17-year-olds; the calculator's page for the proposal "
+                                   "includes them and shows a larger cost.",
+             "tariff-universal-10pct": " About two thirds of that gap comes from goods from Canada and Mexico: "
+                                       "the Tax Foundation taxes them and the calculator does not."}
+
+    def same_years(c):
+        # Some sources print "2027-2036" without saying whether the years are fiscal.
+        return c["model_window"].removeprefix("FY") == c["published_window"].removeprefix("FY")
+
     def compared(c):
         pct = c["model"] / c["published"] * 100
         what = "cost" if c["published"] > 0 else "revenue"
@@ -250,17 +259,18 @@ def page_text():
         who = "the " + who if who.startswith("Tax Foundation") else who
         line = (f"For {name.get(c['id'], c['label'])}, the calculator's {what} is {abs(round(pct - 100))}% "
                 f"{'higher' if pct >= 100 else 'lower'} than {who}'s")
-        if c["model_window"] == c["published_window"]:
-            return line + ", over the same ten years."
-        return line + f". {who[0].upper() + who[1:]}'s ten years start a year earlier."
+        if not same_years(c):
+            line += f" ({c['model_window']} against {c['published_window']})"
+        return line + "." + aside.get(c["id"], "")
+
+    years = " Each pair covers the same ten years." if all(map(same_years, fi["cases"])) else ""
     fi_cap = (f"As of {day(fi['as_of'])}. Each bar shows the calculator's ten-year score as a share of the published "
-              f"estimate, so a bar that reaches the dashed line matches it exactly. {compared(aca)} {compared(tar)}"
-              + (" About two fifths of that gap comes from goods from Canada and Mexico that qualify under USMCA: "
-                 "the Tax Foundation taxes them and the calculator does not." if tar["id"] == "tariff-universal-10pct" else "")
-              + " Neither published figure was used to tune the model, and accuracy varies by type of policy.")
-    fi_sum = (f"{words(n['proposals']).capitalize()} proposals scored from IRS and FRED data, static, behavioral and "
-              f"dynamic, with who pays. Every score says whether it was fitted to a published estimate or compared with "
-              f"one it never saw; the <a href=\"https://fiscal.lwilsesamson.com/audit\">audit page</a> sets "
+              f"estimate, so a bar that reaches the dashed line matches it exactly.{years} {compared(ctc)} {compared(tar)}"
+              " Neither published figure was used to tune the model, and accuracy varies by type of policy.")
+    fi_sum = (f"{words(n['proposals']).capitalize()} proposals scored from CBO, IRS, Census and other public data, "
+              f"static, behavioral and dynamic, with a table of who pays for {n['who_pays']} of them. Every score says "
+              f"whether it was compared with a published estimate and whether the model was tuned to it; the "
+              f"<a href=\"https://fiscal.lwilsesamson.com/audit\">audit page</a> sets "
               f"{n['published_scores']} published scores against the model's. With a Social Security reform menu and "
               f"problem sets for class.")
 
