@@ -24,8 +24,10 @@ DATA = HERE / "data.json"
 
 # The two proposals on the Tools page: one close to its published score, and one
 # that shows the model's limits. A deficit increase is a cost; a cut is revenue.
+# The caption says neither published figure was used to tune the model, so a
+# proposal the calculator marks as tuned to a published figure cannot be here.
 FISCAL_CASES = [
-    ("aca-ptc-extend-enhanced", "Enhanced ACA premium credits, extended", "CBO/JCT, publication 61734"),
+    ("ctc-expansion-2021", "2021 child tax credit, restored", "Tax Foundation, 4 December 2026"),
     ("tariff-universal-10pct", "Universal 10% tariff", "Tax Foundation, Fiscal Fact 861"),
 ]
 
@@ -44,15 +46,23 @@ def fiscal(repo):
             "within_10pct": sum(g <= 10 for g in gaps),
         }
 
+    rows = {r["policy_id"]: r for r in entries}
     cases = []
     for pid, label, source in FISCAL_CASES:
         conv = json.loads((site / "presets" / f"{pid}.json").read_text())["conventional"]
         cred = conv["credibility"]
+        row = rows.get(cred["own_row_policy_id"])
+        if row is None:
+            raise SystemExit(f"{pid} has no published score to be compared with. Pick another.")
+        if row["calibrated_to_target"] or row["declared_calibrated_to_target"]:
+            raise SystemExit(f"{pid} was tuned to a published figure, and the caption says neither was. Pick another.")
         cases.append({
             "id": pid,
             "label": label,
-            "model": conv["ten_year_deficit_impact"],
-            "model_window": conv["budget_window"].replace("\u2013", "-"),
+            # The calculator's own comparison: the published design and years, which
+            # can differ from the ones in the headline on the proposal's page.
+            "model": cred["own_row_model_billions"],
+            "model_window": cred["own_row_scored_window"],
             "published": cred["own_row_official_billions"],
             "published_source": source,
             "published_window": cred["own_row_window"],
@@ -60,17 +70,20 @@ def fiscal(repo):
             "pct_from_published": cred["own_row_abs_pct_error"],
         })
     evidence = json.loads((site / "validation" / "evidence.json").read_text())
+    who_pays = [json.loads(f.read_text())["distribution"]["available"] for f in (site / "views").glob("*.json")]
     sealed_file = site / "validation" / "sealed.json"
     sealed = len(json.loads(sealed_file.read_text())["rows"]) if sealed_file.exists() else 0
     return {
-        "source": "fiscal-policy-calculator site_data/presets/<id>.json, manifest.json and validation/{scorecard,evidence,sealed}.json",
+        "source": "fiscal-policy-calculator site_data/presets/<id>.json, views/<id>.json, manifest.json and validation/{scorecard,evidence,sealed}.json",
         "as_of": manifest["scores_date"],
         # The same counts the calculator's own home page prints, so the two sites agree.
         "counts": {
             "proposals": manifest["presets"],
+            "who_pays": sum(who_pays),
             "pre_registered": evidence["out_of_sample"]["n"],
             "sealed": sealed,
-            "published_scores": manifest["scorecard_entries"],
+            # Rows compared with a figure some document prints; the calculator lists a few that have none.
+            "published_scores": sum(r["target_is_published"] for r in entries),
         },
         "cases": cases,
         # Where these sit among all published comparisons on the methods page.

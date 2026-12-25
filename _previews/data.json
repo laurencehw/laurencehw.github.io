@@ -63,31 +63,32 @@
   ]
  },
  "fiscal": {
-  "source": "fiscal-policy-calculator site_data/presets/<id>.json, manifest.json and validation/{scorecard,evidence,sealed}.json",
-  "as_of": "2026-12-07",
+  "source": "fiscal-policy-calculator site_data/presets/<id>.json, views/<id>.json, manifest.json and validation/{scorecard,evidence,sealed}.json",
+  "as_of": "2026-12-24",
   "counts": {
-   "proposals": 53,
+   "proposals": 61,
+   "who_pays": 27,
    "pre_registered": 44,
    "sealed": 3,
-   "published_scores": 99
+   "published_scores": 107
   },
   "cases": [
    {
-    "id": "aca-ptc-extend-enhanced",
-    "label": "Enhanced ACA premium credits, extended",
-    "model": 365.7415788978747,
-    "model_window": "FY2026-2035",
-    "published": 350.0,
-    "published_source": "CBO/JCT, publication 61734",
-    "published_window": "FY2026-2035",
+    "id": "ctc-expansion-2021",
+    "label": "2021 child tax credit, restored",
+    "model": 580.8342637076063,
+    "model_window": "FY2027-2036",
+    "published": 553.2,
+    "published_source": "Tax Foundation, 4 December 2026",
+    "published_window": "2027-2036",
     "tier": "Unfitted reconstruction",
-    "pct_from_published": 4.497593970821348
+    "pct_from_published": 4.99534774179433
    },
    {
     "id": "tariff-universal-10pct",
     "label": "Universal 10% tariff",
-    "model": -1380.9748052721804,
-    "model_window": "FY2026-2035",
+    "model": -1380.4268718750345,
+    "model_window": "FY2025-2034",
     "published": -2171.1,
     "published_source": "Tax Foundation, Fiscal Fact 861",
     "published_window": "FY2025-2034",
@@ -97,14 +98,14 @@
   ],
   "scorecard": {
    "fitted": {
-    "n": 58,
-    "median_gap_pct": 6.906299110768572,
-    "within_10pct": 38
+    "n": 60,
+    "median_gap_pct": 7.431763734735469,
+    "within_10pct": 37
    },
    "unfitted": {
-    "n": 41,
-    "median_gap_pct": 29.08017934245497,
-    "within_10pct": 7
+    "n": 55,
+    "median_gap_pct": 28.397925218701808,
+    "within_10pct": 10
    }
   }
  },
