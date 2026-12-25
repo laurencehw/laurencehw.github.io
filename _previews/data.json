@@ -64,13 +64,13 @@
  },
  "fiscal": {
   "source": "fiscal-policy-calculator site_data/presets/<id>.json, views/<id>.json, manifest.json and validation/{scorecard,evidence,sealed}.json",
-  "as_of": "2026-12-24",
+  "as_of": "2026-12-25",
   "counts": {
    "proposals": 61,
    "who_pays": 27,
    "pre_registered": 44,
    "sealed": 3,
-   "published_scores": 107
+   "published_scores": 108
   },
   "cases": [
    {
@@ -98,14 +98,14 @@
   ],
   "scorecard": {
    "fitted": {
-    "n": 60,
-    "median_gap_pct": 7.431763734735469,
-    "within_10pct": 37
+    "n": 66,
+    "median_gap_pct": 7.969438854242892,
+    "within_10pct": 40
    },
    "unfitted": {
-    "n": 55,
-    "median_gap_pct": 28.397925218701808,
-    "within_10pct": 10
+    "n": 50,
+    "median_gap_pct": 30.010847832122067,
+    "within_10pct": 6
    }
   }
  },
