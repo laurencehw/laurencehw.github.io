@@ -267,12 +267,14 @@ def page_text():
     fi_cap = (f"As of {day(fi['as_of'])}. Each bar shows the calculator's ten-year score as a share of the published "
               f"estimate, so a bar that reaches the dashed line matches it exactly.{years} {compared(ctc)} {compared(tar)}"
               " Neither published figure was used to tune the model, and accuracy varies by type of policy.")
+    # The number of published scores grows as rows are added, so the sentence gives the
+    # round number below it and stays true between refreshes.
     fi_sum = (f"{words(n['proposals']).capitalize()} proposals scored from CBO, IRS, Census and other public data, "
               f"static, behavioral and dynamic, with a table of who pays for {n['who_pays']} of them. Every score says "
               f"whether it was compared with a published estimate and whether the model was tuned to it; the "
-              f"<a href=\"https://fiscal.lwilsesamson.com/audit\">audit page</a> sets "
-              f"{n['published_scores']} published scores against the model's. With a Social Security reform menu and "
-              f"problem sets for class.")
+              f"<a href=\"https://fiscal.lwilsesamson.com/audit\">audit page</a> sets more than "
+              f"{(n['published_scores'] - 1) // 10 * 10} published scores against the model's. With a Social Security "
+              f"reform menu and problem sets for class.")
 
     pts = bp["monthly_max_swaps_bn"]
     months = "January February March April May June July August September October November December".split()
